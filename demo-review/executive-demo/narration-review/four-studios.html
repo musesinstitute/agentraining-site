@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>AgentTraining.ai | Four Studios - English Manager Feature Tour</title>
+<style>
+:root{--navy:#101f41;--royal:#2252d4;--ink:#172440;--muted:#536482;--pale:#f4f7fe;--line:#cad7f3;--gold:#f5da64}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:#e6ebf6;color:var(--ink)}
+h1,h2,p,figure{margin:0}.pagehead{max-width:1200px;margin:20px auto 12px;padding:0 14px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.pagehead h1{font-size:21px}.pagehead p{font-size:13px;color:var(--muted)}
+.frame-scroll{overflow-x:auto;padding:0 10px;scrollbar-color:var(--royal) #dbe3f1}
+.stage{width:100%;min-width:860px;aspect-ratio:16/9;max-width:1920px;margin:auto;position:relative;border:1px solid #c2cfe8;background:var(--pale);overflow:hidden;box-shadow:0 18px 46px #1a315820}
+.slide{position:absolute;inset:0;padding:clamp(22px,3vw,62px) clamp(30px,4vw,85px);display:none;flex-direction:column;background:linear-gradient(148deg,#fff 0%,#f1f5ff 66%,#e5edff 100%)}.slide.active{display:flex}
+.slide-top{display:flex;justify-content:space-between;align-items:center;gap:24px;color:#3d547f;font-size:clamp(12px,1.2vw,22px);font-weight:650;text-transform:uppercase;letter-spacing:.14em}
+.logo{font-weight:800;text-transform:none;color:var(--navy);letter-spacing:-.035em;font-size:clamp(20px,1.9vw,34px)}.logo span{color:var(--royal)}
+.slide h2{font-family:Georgia,serif;font-size:clamp(37px,4vw,75px);line-height:1.07;font-weight:500;letter-spacing:-.027em;margin:clamp(20px,2.7vw,50px) 0 clamp(18px,2vw,38px);color:var(--navy)}
+.main-grid{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(275px,.62fr);gap:clamp(22px,3vw,58px);min-height:0;flex:1;align-items:stretch}
+.ui-shell{min-width:0;min-height:0;display:flex;flex-direction:column;padding:clamp(10px,1vw,17px);border-radius:16px;background:white;border:1px solid var(--line);box-shadow:0 14px 26px #1b356817}
+.ui-label{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:clamp(11px,1.1vw,17px);color:#2c466f;font-weight:700;margin-bottom:10px}
+.ui-art{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;overflow:hidden}
+.ui-art>img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+.knowledge-crops{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;height:100%;min-height:0}
+.knowledge-pane{display:flex;flex-direction:column;min-height:0;min-width:0}
+.knowledge-pane span{display:block;font-size:clamp(12px,1vw,16px);font-weight:750;color:#284779;margin-bottom:6px}
+.knowledge-pane img{display:block;width:100%;height:calc(100% - 26px);max-height:none;object-fit:cover;object-position:center top;border:1px solid var(--line);border-radius:6px}
+.knowledge-pane.bottom img{object-position:center bottom}
+.explain{align-self:center;min-width:0}
+.explain h3{font:600 clamp(21px,2.15vw,39px)/1.22 Georgia,serif;color:var(--royal);margin:0 0 clamp(15px,1.8vw,32px)}
+.explain ol{margin:0;padding:0;list-style:none;display:grid;gap:clamp(14px,1.65vw,28px)}
+.explain li{font-size:clamp(19px,1.7vw,31px);line-height:1.34;color:#243856;display:flex;gap:12px}
+.explain li b{display:inline-grid;place-items:center;flex:none;width:clamp(29px,2.2vw,40px);height:clamp(29px,2.2vw,40px);background:#dbe7ff;border-radius:50%;font-size:clamp(14px,1.2vw,20px);color:var(--royal)}
+.foot{margin-top:clamp(14px,2vw,36px);display:flex;justify-content:space-between;gap:20px;align-items:center;border-top:1px solid #cbd7ef;padding-top:12px;color:#546584;font-size:clamp(12px,1.06vw,18px)}
+.foot strong{color:var(--navy)}.foot .warning{color:#725f2d;font-size:.87em}
+.actions{max-width:1200px;margin:12px auto 15px;padding:0 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button{padding:11px 17px;border-radius:7px;border:1px solid #1947ba;color:white;background:#2252d4;font-weight:700;cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}button:focus-visible,a:focus-visible{outline:3px solid #e6a813;outline-offset:3px}
+.actions a{color:#204cbd;font-weight:650}.actions p{margin-left:auto;font-size:13px;color:#53627c}
+.disclosure{max-width:1200px;margin:0 auto 24px;padding:0 14px;font-size:13px;color:#42536f}
+
+/* Playback overlay: product evidence stays unchanged and subtitles are outside each screenshot. */
+.stage .slide{padding-bottom:clamp(102px,9.4vw,148px)}
+.subtitle-band{position:absolute;left:0;right:0;bottom:0;z-index:5;min-height:104px;padding:13px clamp(26px,4vw,65px) 16px;background:#101f41f5;color:white;display:flex;flex-direction:column;justify-content:center;gap:5px;border-top:3px solid #f5da64}
+.subtitle-label{font-size:clamp(10px,1vw,15px);letter-spacing:.13em;text-transform:uppercase;color:#d1dfff;font-weight:750}
+.subtitle-text{font-size:clamp(16px,1.75vw,29px);font-weight:600;line-height:1.26;text-wrap:balance;min-height:1.4em}
+.actions .secondary{background:white;color:#1b4199;border-color:#a6bae6}
+.actions .secondary[aria-pressed="true"]{background:#dce8ff}
+.actions .play{background:#103b9f;border-color:#103b9f}
+.actions .film-progress{flex:1 1 220px;min-width:130px;accent-color:#2252d4;cursor:pointer}
+.actions .runtime{color:#172440;font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}
+.actions .full-size{font-size:13px;flex:1 1 auto}
+.challenge-cta{display:none;margin-top:16px;padding:12px 18px;background:#103b9f;color:#fff;border-radius:8px;font-weight:750;text-decoration:none;max-width:max-content;box-shadow:0 6px 16px #1a315830}.challenge-cta.show{display:inline-flex}.challenge-cta:hover{background:#2252d4}
+.player-note{max-width:1200px;margin:0 auto 9px;padding:0 14px;font-size:13px;color:#42536f}
+#playerStatus{max-width:1200px;margin:0 auto 12px;padding:0 14px;font-size:13px;color:#324c79}
+@media(max-width:980px){.stage .slide{padding-bottom:113px}.subtitle-text{font-size:17px}.subtitle-band{min-height:108px}}
+@media(max-width:980px){.stage{min-width:860px}.slide h2{font-size:37px}.pagehead{margin-top:12px}}
+
+/* Independent sourced score evidence; never presented as if it were within the original screenshot. */
+.coaching-scores{border-top:1px solid #bfd0ef;padding-top:clamp(6px,.8vw,14px);margin-top:clamp(7px,1vw,17px);font-size:clamp(12px,1.05vw,18px);color:#21375c}
+.coaching-scores>div{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:3px 0;font-variant-numeric:tabular-nums}
+.coaching-scores strong{font-size:clamp(15px,1.3vw,22px);color:#144cab}
+.coaching-scores small{display:block;font-size:clamp(10px,.8vw,13px);line-height:1.28;margin-top:5px;color:#586782}
+@media(max-width:980px){.coaching-scores small{font-size:10px}.coaching-scores{font-size:12px}}
+
+/* Cue 2.7: reveal the real coaching-score panel in the SAME source image, no composite/cross-session asset. */
+.practice-zoom-source .ui-art>img{transition:transform .65s ease-out;transform-origin:right bottom}
+.practice-zoom-source.score-focus .ui-art>img{transform:scale(1.50)}
+@media(prefers-reduced-motion:reduce){.practice-zoom-source .ui-art>img{transition:none}}
+
+/* Responsive review: use normal flow at compact widths; no overlay on disclosures. */
+@media(max-width:1100px){
+.frame-scroll{overflow-x:visible;padding:0 10px}.stage{min-width:0;aspect-ratio:auto;overflow:visible}
+.stage .slide{position:relative;inset:auto;padding:18px 16px;min-width:0}
+.slide-top{gap:10px;flex-wrap:wrap}.slide h2{font-size:clamp(27px,5vw,37px);margin:16px 0}
+.main-grid{grid-template-columns:minmax(0,1fr);gap:16px}.ui-shell{padding:10px}.ui-label{flex-wrap:wrap;gap:5px}
+.ui-art{flex:none;min-height:0}.ui-art>img{width:100%;height:auto;max-height:none}
+.explain h3{margin:0 0 10px}.explain ol{gap:9px}.explain li{font-size:16px}
+.foot{flex-wrap:wrap;gap:6px;margin-top:15px}.challenge-cta{margin-top:12px}
+.subtitle-band{position:relative;min-height:104px;padding:12px 16px}.subtitle-text{font-size:17px}
+}
+/* Keep footer and CTA in their own row, including long desktop captions. */
+@media(min-width:1101px){
+.stage{display:grid;grid-template-rows:minmax(0,1fr) auto}
+.stage .slide{position:relative;inset:auto;padding-bottom:clamp(14px,1.5vw,26px);min-height:0}
+.subtitle-band{position:relative;min-height:104px}
+.explain ol{gap:clamp(8px,1vw,18px)}.explain li{font-size:clamp(17px,1.5vw,28px)}
+.slide h2{margin:clamp(12px,1.7vw,32px) 0 clamp(12px,1.5vw,30px)}
+.foot{margin-top:clamp(8px,1vw,18px);padding-top:8px}
+}
+.thread{margin:0 0 clamp(10px,1.2vw,22px);padding:clamp(6px,.7vw,12px) clamp(10px,1vw,16px);border-left:4px solid var(--gold);background:#fffbea;border-radius:0 8px 8px 0;font:600 clamp(15px,1.3vw,24px)/1.3 Georgia,serif;color:var(--navy)}
+.thread span{display:block;font:750 clamp(10px,.85vw,14px)/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7a6420;margin-bottom:3px}
+.loop{font-weight:600;color:#7f8ca6;font-size:.95em}.loop span{white-space:nowrap}.loop .on{color:var(--navy);font-weight:800;border-bottom:3px solid var(--gold)}
+.loop-complete .loop span{color:var(--royal);font-weight:800}.loop .again{color:#7f8ca6;font-weight:600}
+@media(max-width:1100px){.thread{font-size:16px}}
+.t-intro{display:none}.slide.intro .t-intro{display:inline}.slide.intro .t-main{display:none}
+.intro-card{display:none}.slide.intro .intro-card{display:flex;flex-direction:column;gap:clamp(12px,1.6vw,30px);flex:1;min-height:0;justify-content:center}.slide.intro .main-grid{display:none}
+.intro-quote{border-left:6px solid var(--gold);background:#fffbea;border-radius:0 12px 12px 0;padding:clamp(10px,1.2vw,22px) clamp(14px,1.6vw,30px);font:600 clamp(26px,2.8vw,52px)/1.15 Georgia,serif;color:var(--navy)}
+.intro-quote span{display:block;font:750 clamp(11px,.95vw,16px)/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7a6420;margin-bottom:6px}
+.intro-quote small{display:block;font:600 clamp(13px,1.1vw,20px)/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#536482;margin-top:8px}
+.intro-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.2vw,22px)}
+.intro-steps li{background:#fff;border:1px solid var(--line);border-top:5px solid var(--royal);border-radius:12px;padding:clamp(10px,1.1vw,20px);font:600 clamp(15px,1.35vw,25px)/1.3 Georgia,serif;color:var(--navy);box-shadow:0 10px 22px #1b356812}
+.intro-steps b{display:block;font:800 clamp(12px,1vw,17px)/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--royal)}
+.intro-steps em{display:block;font:italic 600 clamp(13px,1.05vw,19px)/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#7a6420;margin:2px 0 8px}
+.slide.intro .loop .on{color:#7f8ca6;font-weight:600;border-bottom:none}
+.intro-note{font-size:clamp(11px,.9vw,15px);color:#725f2d}
+@media(max-width:1100px){.intro-steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.intro-quote{font-size:24px}.intro-steps li{font-size:15px}}
+details.disclosure summary{cursor:pointer;font-weight:600;color:#2c466f;font-size:14px}details.disclosure p{margin:8px 0 0;line-height:1.5}
+.skip-shortcut{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 16px;background:#f0f4ff;border:1px solid #cad7f3;border-radius:6px;font-size:14px;color:#2c466f;max-width:1200px;margin:0 auto 8px}.skip-shortcut a{color:#103b9f;font-weight:700;text-decoration:none}.skip-shortcut a:hover{text-decoration:underline}
+</style></head>
+<body>
+<header class="pagehead"><div><h1>Four Studios · English manager feature tour</h1><p>One premium objection followed through four connected Studios · authentic screenshots and one disclosed product-rendered Practice session · separate fictional examples, not one client journey.</p></div><div>PR #81 · Part 2 of 2 · Review 04.1 · FROZEN CANDIDATE</div></header>
+<div class="skip-shortcut"><a href="index.html">← Part 1: Executive Demo</a> · Part 2 of 2 · independent English narration review</div>
+<div class="frame-scroll"><main class="stage" id="filmStage" aria-label="16 by 9 Four Studios film framing preview">
+<section class="slide active" data-name="Knowledge"><div class="slide-top"><div class="logo">AgentTraining<span>.ai</span></div><span class="t-intro">Four Studios · one thread</span><span class="t-main">01 / Knowledge Studio · The standard</span></div>
+<h2><span class="t-intro">One objection. Four Studios.</span><span class="t-main">Start with your standard.</span></h2>
+<div class="intro-card" aria-label="Narration graphic: one premium objection followed through four Studios"><div class="intro-quote"><span>The thread · the premium objection</span>“The premium is too high.”<small>From Part 1 · Michael: “Our budget is tight.”</small></div><ol class="intro-steps"><li><b>01 Knowledge</b><em>The standard</em>“Ask before you explain price.”</li><li><b>02 Practice</b><em>The gap</em>“What exactly am I getting for that $180?”</li><li><b>03 Client</b><em>The next meeting</em>“A competing quote has a lower monthly premium.”</li><li><b>04 Leadership</b><em>The decision</em>Assign “Premium Is Too High”</li></ol><p class="intro-note">Narration graphic, not product UI · quotes are taken from the four screenshots that follow · four separate fictional examples, not one client journey</p></div><div class="main-grid">
+<figure class="ui-shell"><div class="ui-label"><span>ACTUAL PRODUCT UI · FICTIONAL DATA</span><span id="knowledgeLabel">Training workflow</span></div>
+<div class="ui-art"><img id="knowledgeVisual" src="https://deploy-preview-80--magical-platypus-ba1dfe.netlify.app/assets/studio-screenshots/PR80-K1-knowledge-four-step-workflow.png" alt="Knowledge Studio four-step training workflow"></div></figure>
+<aside class="explain"><p class="thread"><span>The premium objection · the standard</span>“Ask before you explain price.”</p><h3>Your material. Your approval.</h3><ol><li><b>1</b> Foundations + company library</li><li><b>2</b> You judge importance and relevance</li><li><b>3</b> AI drafts · manager approves</li></ol></aside></div>
+<div class="foot"><strong class="loop" aria-label="Development loop, step 1 of 4"><span class="on">1 Standard</span> → <span>2 Gap</span> → <span>3 Next meeting</span> → <span>4 Decision</span></strong><span class="warning">Fictional guide · manager approval required · AI drafts require review</span></div>
+</section>
+<section class="slide" data-name="Practice"><div class="slide-top"><div class="logo">AgentTraining<span>.ai</span></div><span>02 / Practice Studio · The gap</span></div>
+<h2>Find the gap before a client does.</h2><div class="main-grid">
+<figure class="ui-shell practice-zoom-source"><div class="ui-label"><span>ONE FICTIONAL SESSION · PRODUCT-UI RE-RENDER · SOURCE VERIFIED</span><span>Overall 82 / 100 · holistic</span></div>
+<div class="ui-art"><img src="https://deploy-preview-80--magical-platypus-ba1dfe.netlify.app/assets/studio-screenshots/PR80-Practice-Source-ReRender-1520x691.webp" alt="One documented fictional premium-objection practice session, product UI re-render: AI client, trainee response, client follow-up, overall score 82, empathy 80, product accuracy 72, closing technique 70. Overall is the AI Coach's holistic rating of the session, not an average of the three sub-scores."></div></figure>
+<aside class="explain"><p class="thread"><span>The premium objection · the gap</span>“What exactly am I getting for that $180?”</p><h3>Learn. Apply. Coach.</h3><ol><li><b>1</b> Learn the approved knowledge</li><li><b>2</b> Apply with an AI client</li><li><b>3</b> Coach value and closing next</li></ol></aside></div>
+<div class="foot"><strong class="loop" aria-label="Development loop, step 2 of 4"><span>1 Standard</span> → <span class="on">2 Gap</span> → <span>3 Next meeting</span> → <span>4 Decision</span></strong><span class="warning">Independent simulated session · re-render · scores do not predict sales · Overall is the AI Coach's holistic rating, not an average of the three sub-scores</span></div>
+</section>
+<section class="slide" data-name="Client"><div class="slide-top"><div class="logo">AgentTraining<span>.ai</span></div><span>03 / Client Studio · The next meeting</span></div>
+<h2>Aim practice at the next real meeting.</h2><div class="main-grid">
+<figure class="ui-shell"><div class="ui-label"><span>ACTUAL PRODUCT UI · ELENA RIVERA (DEMO)</span><span>Fictional case</span></div>
+<div class="ui-art"><img src="https://deploy-preview-80--magical-platypus-ba1dfe.netlify.app/assets/studio-screenshots/PR75-Client-Studio.webp" alt="Fictional Elena Rivera Client Studio case showing need, objection, next follow-up and Start Practice."></div></figure>
+<aside class="explain"><p class="thread"><span>The premium objection · the next meeting</span>“A competing quote has a lower monthly premium.”</p><h3>From case to rehearsal.</h3><ol><li><b>1</b> Agent assesses needs and affordability</li><li><b>2</b> Record objection and follow-up</li><li><b>3</b> Rehearse the specific case</li></ol></aside></div>
+<div class="foot"><strong class="loop" aria-label="Development loop, step 3 of 4"><span>1 Standard</span> → <span>2 Gap</span> → <span class="on">3 Next meeting</span> → <span>4 Decision</span></strong><span class="warning">Independent fictional case · browser-local notes · no live-call analysis</span></div>
+</section>
+<section class="slide" data-name="Leadership"><div class="slide-top"><div class="logo">AgentTraining<span>.ai</span></div><span>04 / Leadership Studio · The decision</span></div>
+<h2>Coach before they go quiet.</h2><div class="main-grid">
+<figure class="ui-shell"><div class="ui-label"><span>ACTUAL PRODUCT UI · FICTIONAL LEARNERS</span><span>Manager workspace</span></div>
+<div class="ui-art"><img src="https://deploy-preview-80--magical-platypus-ba1dfe.netlify.app/assets/studio-screenshots/PR75-Leadership-Studio.webp" alt="Leadership Studio shows Assign Practice, Current Assignments and Message Learner actions."></div></figure>
+<aside class="explain"><p class="thread"><span>The premium objection · the decision</span>Assign “Premium Is Too High” · Quick 3–5 min</p><h3>Evidence becomes action.</h3><ol><li><b>1</b> Assign the exact skill</li><li><b>2</b> Track and coach</li><li><b>3</b> Reassess the next result</li><li><b>4</b> The AI recommends. You decide.</li></ol></aside></div>
+<div class="foot"><strong class="loop" aria-label="Development loop, step 4 of 4"><span>1 Standard</span> → <span>2 Gap</span> → <span>3 Next meeting</span> → <span class="on">4 Decision</span> <span class="again">→ next assignment</span></strong><span class="warning">Fictional learner data · message delivery not verified across devices</span></div>
+<a id="challengeLink" class="challenge-cta" href="index.html">Return to Part 1 →</a>
+</section>
+<div class="subtitle-band" aria-live="polite" aria-atomic="true" aria-label="Current narration and captions"><span class="subtitle-label" id="subtitleLabel">Knowledge Studio · English captions</span><p class="subtitle-text" id="subtitleText">Press Play to begin the Four Studios narrated tour.</p></div>
+</main></div>
+<nav class="actions" aria-label="Narrated tour player controls">
+  <button id="play" class="play" type="button" aria-label="Play narrated tour">▶ Play tour</button>
+  <button id="restart" class="secondary" type="button">↻ Restart</button>
+  <button id="previous" class="secondary" type="button">← Previous Studio</button>
+  <button id="next" class="secondary" type="button">Next Studio →</button>
+  <label for="filmProgress" class="runtime" id="clock">00:00</label>
+  <input class="film-progress" id="filmProgress" type="range" min="0" max="32" step="1" value="0" aria-label="Seek to caption; 33 caption segments">
+  <button id="voiceToggle" class="secondary" type="button" aria-pressed="true">🔊 Voice on</button>
+  <a class="full-size" id="original" href="https://deploy-preview-80--magical-platypus-ba1dfe.netlify.app/assets/studio-screenshots/PR80-K1-knowledge-four-step-workflow.png" target="_blank" rel="noopener">Open source visual</a>
+  <p id="position" aria-live="polite">Studio 1 / 4 · Knowledge</p>
+</nav>
+<p class="player-note">This is the complete English manager-facing review. Click Play to hear browser-generated English narration with captions, or move Studio by Studio. This is not a rendered MP4 or paid professional narration.</p>
+<p id="playerStatus" role="status" aria-live="polite">Ready. Audio requires a click and browser speech support; captions work without audio.</p>
+<details class="disclosure"><summary>Source notes and editorial disclosure ▸</summary><p>Editorial note (Review 04.1): Client Studio’s case record stores need/situation, current objection, status and next follow-up; the background questions (income, expenses, responsibilities, existing coverage, sustainable premium) describe the agent’s preparation, not an automated Client Studio analysis. the narration follows one recurring coaching problem, the premium objection (“the premium is too high”), through four Studios, and links it to Michael’s budget objection in Part 1. Knowledge captions 1–3 show a narration graphic, not product UI; its four quotes are taken verbatim from the screenshots that follow. The four screens are separate fictional examples captured independently; together they illustrate how the Studios connect, not one recorded or completed client journey. The Knowledge summary titled “Demo Source: Comparing Premium Quotes” is a fictional demo source written for this tour, which is why it mentions Elena Rivera; the generated scenarios on Knowledge captions 8–9 come from a different fictional guide (Northstar Heritage Life underwriting guide) and show source-section labels. Knowledge shows three original screenshots captured on Nov 27 from the signed-in production product with fictional data; the email badge was redacted. Knowledge screenshots are separate captures, not a continuous recording. Source notes: no automatic learner-specific importance or relevance ranking, no verified call capture, browser-local Client case notes, no live-call analysis, no proven cross-device message persistence, and no real sale or completed client outcome. AI Client Discovery and the Client Understanding Map remain a separate PR #74 preview, not evidence of a capability in PR #80. Source-section naming is not proof of independent verification of every claim. The Practice frame uses the contributor's original 1520×691 WebP, re-rendered with the product's own simulator UI from one sourced fictional Nov 26 practice run. The conversation and all three scores are from that same test; it is NOT an unaltered browser screenshot. Overall 82 is the AI Coach's holistic rating, not an average of the three sub-scores. Scores come from one simulated session and do not predict sales. The Leadership frame shows the real Assign Practice form with the “Premium Is Too High” curriculum scenario and “Quick · 3–5 min” length selected; the Current Assignments list shows fictional learners. Retention: the narration claims no effect on turnover; it says practice evidence can show who may need support earlier. Client and Leadership use original PR #75 WebP screenshots. For an editor: record only the 16:9 frame, not the control bar. Speech timing and voice quality depend on the browser. Record and synchronize the final approved voice track before paid film production; independently confirm deployed UI, mobile and Genspark UAT.</p></details>
+<script>
+
+(function(){
+  'use strict';
+  const scenes=Array.from(document.querySelectorAll('.slide'));
+  const names=['Knowledge','Practice','Client','Leadership'];
+  const scripts={en:[["David's story ended with a question: how do you make that kind of progress repeatable across a whole team?","Michael's door closed on his budget. Across a team, that objection comes up again and again: the premium is too high.","We will follow it through four connected Studios. Each screen is a separate fictional example, but the coaching problem is the same.","First, Knowledge Studio: the standard. Practice is only as good as the knowledge behind it.","Every week, insurance teams receive new company materials: carrier updates, product guides and training documents. Knowledge Studio combines foundational learning with your company's approved training library.","For a manager, the question is importance: what should the team learn first? For each agent, the question is relevance: what knowledge matters for the next client conversation?","For the premium objection, AI drafts key points from an approved guide: acknowledge the cheaper quote, ask what budget fits, and ask before you explain price.","AI can also draft practice scenarios with source-section labels. The manager reviews the material, checks the evidence and chooses the training priorities.","Nothing is assigned until you approve it. The value is not simply storing documents; it is turning trusted company knowledge into purposeful training."],["Second, Practice Studio: the gap. Knowing the standard is one thing. Applying it when a client challenges the premium is another.","Learn builds understanding through course material and knowledge checks. Apply turns that understanding into skill through interactive role-play with an AI client.","In one simulated session, an AI client says a hundred and eighty dollars a month is too much for insurance.","Instead of defending the price, the agent asks what budget feels manageable and what the coverage needs to protect.","The client opens up: a mortgage, two kids in school. Then the harder question: what exactly am I getting for that hundred and eighty dollars?","The AI Coach scores the session: empathy and rapport eighty, product accuracy seventy-two, closing technique seventy.","Empathy is the strength. Explaining the value, and agreeing on a next step, are the coaching points.","The scores are not a verdict and do not predict sales. Practice turns knowledge into coaching evidence. Now let's aim that practice at the needs of a particular client."],["Third, Client Studio: the next meeting. Every client has different needs, objections and timing. Now the same type of objection has a name and a date.","Client Studio organizes a portfolio of cases: needs, objections, status and planned follow-up. A practice score alone cannot tell you what a particular client needs.","Elena Rivera, a fictional case. She needs family income protection within a fixed monthly budget.","Her objection: a competing quote has a lower monthly premium. The follow-up is Friday, to compare coverage terms.","Before responding, the agent assesses her background. Is income limited? What are the household expenses, family responsibilities and existing coverage? What protection is needed, and what premium can she realistically sustain?","Start Practice uses her recorded concern to choose a relevant exercise or build a rehearsal around her case. Instead of a generic sales script, prepare to compare suitable coverage and costs without pressuring the client.","Case notes stay in this browser, and live calls are not analyzed. The meeting itself still belongs to your agent."],["Fourth, Leadership Studio: the decision. Knowledge, practice evidence and client context help you decide whom to coach, what to assign and when to follow up.","A completion report shows who finished. Practice results can help you see who still struggles when a client says the premium is too high; assignment status shows who has not started.","So you assign the exact skill, Premium Is Too High, as a quick three-to-five-minute practice, and track its status.","When someone stalls, you follow up with a message, before the gap becomes a habit. Then reassess with the next practice result.","Remember the question from David's story: two doors closed, but what about David? Repeated rejection can discourage agents. Recruiting, training and coaching a replacement also take time and effort.","That is why we call it the Team Growth and Retention Hub. No software can promise an agent will stay. But practice evidence shows who needs support while there is still time to help.","Knowledge builds the foundation and sets the standard. Practice turns learning into application. Client Studio brings individual needs into rehearsal. Leadership turns the evidence into the next assignment, and the cycle begins again.","The AI recommends. You decide.","Now take the manager's seat. Five agents. Five clean training reports. Thirty minutes of coaching. Who gets your time first?"]]};
+  /* Per-cue visual sync: Knowledge screenshot shown for each Knowledge caption; Practice score zoom captions. */
+  const knowledgeFrameByCue=[0,0,0,0,0,0,1,2,2];
+  const introCues=[0,1,2];
+  const practiceZoomCues=[5,6];
+  const loopCompleteCue=6;
+  const $=id=>document.getElementById(id);
+  const speechOK='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+  const counts=scripts.en.map(a=>a.length);
+  const offsets=counts.map((_,i)=>counts.slice(0,i).reduce((a,b)=>a+b,0));
+  const totalCues=counts.reduce((a,b)=>a+b,0);
+  const lang='en';
+  let index=0,cue=0,playing=false,completed=false,voiceEnabled=speechOK;
+  let token=0,timer=null,watchdog=null,clockTimer=null,elapsedMs=0,startedAt=0;
+  const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+  const ftime=ms=>{const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+  function chooseVoice(){
+    if(!speechOK)return null;
+    const voices=speechSynthesis.getVoices();
+    const prefix=lang==='zh'?'zh':'en';
+    return voices.find(v=>v.lang.toLowerCase().startsWith(lang==='zh'?'zh-cn':'en-us'))
+      ||voices.find(v=>v.lang.toLowerCase().startsWith(prefix))||null;
+  }
+  function stopCurrent(){
+    token++;
+    if(timer!==null){clearTimeout(timer);timer=null}
+    if(watchdog!==null){clearTimeout(watchdog);watchdog=null}
+    if(speechOK)try{speechSynthesis.cancel()}catch(e){}
+  }
+  function render(){
+    scenes.forEach((scene,i)=>{scene.classList.toggle('active',i===index);scene.setAttribute('aria-hidden',String(i!==index))});
+    const practiceFigure=scenes[1].querySelector('.practice-zoom-source');
+    if(practiceFigure)practiceFigure.classList.toggle('score-focus',index===1&&practiceZoomCues.includes(cue));
+    scenes[3].classList.toggle('loop-complete',index===3&&cue>=loopCompleteCue);
+    scenes[0].classList.toggle('intro',index===0&&introCues.includes(cue));
+    $('challengeLink').classList.toggle('show',index===3&&(cue===counts[3]-1||completed));
+    $('previous').disabled=index===0;
+    $('next').disabled=index===scenes.length-1;
+    $('position').textContent='Studio '+(index+1)+' / '+scenes.length+' · '+names[index]+' · caption '+(cue+1)+' / '+counts[index];
+    const knowledgeFrames=[
+      ['K1-knowledge-four-step-workflow.png','Training workflow','Knowledge Studio: add source, AI analyzes, manager approves, assign practice'],
+      ['K2-K6-ai-summary-and-practice-draft-review.png','AI summary and manager review','AI summary, key points and practice draft awaiting manager review'],
+      ['K4-K5-ai-generated-source-grounded-scenarios.png','AI-generated scenarios with source references','Generated scenarios with Application Review Priorities and Case B source references']
+    ];
+    const k=knowledgeFrames[index===0?(knowledgeFrameByCue[cue]??0):0];
+    const ksrc='https://deploy-preview-80--magical-platypus-ba1dfe.netlify.app/assets/studio-screenshots/PR80-'+k[0];
+    if(index===0){const img=$('knowledgeVisual');if(img.getAttribute('src')!==ksrc)img.src=ksrc;img.alt=k[2];$('knowledgeLabel').textContent=k[1];}
+    $('original').href=index===0?ksrc:index===1?'https://deploy-preview-80--magical-platypus-ba1dfe.netlify.app/assets/studio-screenshots/PR80-Practice-Source-ReRender-1520x691.webp':'https://deploy-preview-80--magical-platypus-ba1dfe.netlify.app/assets/studio-screenshots/PR75-'+names[index]+'-Studio.webp';
+    $('subtitleLabel').textContent=(index===0&&introCues.includes(cue)?'Four Studios · one thread':names[index]+' Studio')+' · '+(lang==='en'?'English':'中文字幕');
+    $('subtitleText').textContent=scripts[lang][index][cue];
+    $('filmProgress').value=String(offsets[index]+cue);
+    $('clock').textContent=ftime(elapsedMs+(playing?Date.now()-startedAt:0));
+    $('play').textContent=playing?'Ⅱ Pause':completed?'▶ Replay':'▶ '+(elapsedMs?'Resume':'Play tour');
+    $('play').setAttribute('aria-label',playing?'Pause narrated tour':'Play narrated tour');
+    $('voiceToggle').textContent=voiceEnabled?'🔊 Voice on':'🔇 Voice off';
+    $('voiceToggle').setAttribute('aria-pressed',String(voiceEnabled));
+  }
+  function setStatus(s){$('playerStatus').textContent=s}
+  function finish(){
+    stopCurrent();
+    if(playing)elapsedMs+=Date.now()-startedAt;
+    playing=false;completed=true;render();
+    setStatus('Four Studios tour completed. Review complete. Replay either film. Mission Control is separate and is not included.');
+  }
+  function nextCue(){
+    if(!playing)return;
+    if(cue+1<counts[index])cue++;
+    else if(index+1<scenes.length){index++;cue=0}
+    else{finish();return}
+    beginCue();
+  }
+  function silentCue(){
+    const t=scripts[lang][index][cue];
+    const duration=lang==='en'
+      ?clamp(1100+t.trim().split(/\s+/).length*450,6000,18000)
+      :clamp(1400+t.length*180,5500,18000);
+    timer=setTimeout(()=>{timer=null;nextCue()},duration);
+    setStatus('Playing synchronized captions without generated speech. Voice can be enabled at any time.');
+  }
+  function beginCue(){
+    stopCurrent();render();
+    if(!playing)return;
+    if(!voiceEnabled||!speechOK){silentCue();return}
+    const own=token,text=scripts[lang][index][cue];
+    try{
+      const u=new SpeechSynthesisUtterance(text);
+      u.lang=lang==='en'?'en-US':'zh-CN';
+      u.rate=0.93;
+      const v=chooseVoice();if(v)u.voice=v;
+      u.onend=()=>{if(own!==token||!playing)return;timer=setTimeout(()=>{timer=null;nextCue()},360)};
+      u.onerror=(e)=>{
+        if(own!==token||!playing)return;
+        voiceEnabled=false;stopCurrent();render();
+        setStatus('Browser voice is unavailable ('+(e.error||'speech error')+'). Captions will continue in silent preview.');
+        silentCue();
+      };
+      speechSynthesis.speak(u);
+      watchdog=setTimeout(()=>{
+        if(own!==token||!playing)return;
+        voiceEnabled=false;stopCurrent();render();
+        setStatus('Browser narration stalled; continuing with timed captions instead.');
+        silentCue();
+      },45000);
+      setStatus('Playing browser voice with captions. Actual duration depends on your installed system voice.');
+    }catch(e){
+      voiceEnabled=false;render();
+      setStatus('Browser voice could not start. The captioned preview is still available.');
+      silentCue();
+    }
+  }
+  function pause(){
+    if(!playing)return;
+    elapsedMs+=Date.now()-startedAt;playing=false;
+    stopCurrent();render();
+    setStatus('Paused. Resume will repeat the current caption so no sentence is cut in half.');
+  }
+  function play(){
+    if(playing){pause();return}
+    if(completed){index=0;cue=0;elapsedMs=0;completed=false}
+    playing=true;startedAt=Date.now();beginCue();render();
+  }
+  function seek(scene,caption=0){
+    const wasPlaying=playing;stopCurrent();
+    index=clamp(scene,0,scenes.length-1);
+    cue=clamp(caption,0,counts[index]-1);
+    completed=false;render();
+    if(wasPlaying)beginCue();
+    else setStatus('Selected '+names[index]+' Studio, caption '+(cue+1)+'. Press Play to hear it.');
+  }
+  $('play').addEventListener('click',play);
+  $('restart').addEventListener('click',()=>{pause();index=0;cue=0;elapsedMs=0;completed=false;play()});
+  $('previous').addEventListener('click',()=>seek(index-1));
+  $('next').addEventListener('click',()=>seek(index+1));
+  $('filmProgress').addEventListener('input',e=>{const n=Number(e.target.value);let s=0;while(s<counts.length-1&&n>=offsets[s+1])s++;seek(s,n-offsets[s])});
+  $('filmProgress').max=String(totalCues-1);
+  $('filmProgress').setAttribute('aria-label','Seek to caption; '+totalCues+' caption segments');
+  $('voiceToggle').addEventListener('click',()=>{
+    voiceEnabled=speechOK&&!voiceEnabled;
+    if(playing)beginCue();else render();
+    setStatus(voiceEnabled?'Browser narration is on; Play or Resume will speak the current caption.':'Voice is off. Timed captions remain available.');
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)pause()});
+  document.addEventListener('keydown',e=>{if(e.target.closest('button,input,a'))return;if(e.code==='Space'){e.preventDefault();play()}});
+  clockTimer=setInterval(()=>{if(playing)$('clock').textContent=ftime(elapsedMs+Date.now()-startedAt)},300);
+  if(!speechOK){voiceEnabled=false;$('voiceToggle').disabled=true;setStatus('This browser does not offer speech synthesis. Timed captions and scene playback are available.')}
+  render();
+})();
+
+</script></body></html>
