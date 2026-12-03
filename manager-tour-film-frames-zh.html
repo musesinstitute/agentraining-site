@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>AgentTraining.ai｜四大工作室中文主管導覽</title>
+<style>
+:root{--navy:#101f41;--royal:#2252d4;--ink:#172440;--muted:#536482;--pale:#f4f7fe;--line:#cad7f3;--gold:#f5da64}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:#e6ebf6;color:var(--ink)}
+h1,h2,p,figure{margin:0}.pagehead{max-width:1200px;margin:20px auto 12px;padding:0 14px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.pagehead h1{font-size:21px}.pagehead p{font-size:13px;color:var(--muted)}
+.frame-scroll{overflow-x:auto;padding:0 10px;scrollbar-color:var(--royal) #dbe3f1}
+.stage{width:100%;min-width:860px;aspect-ratio:16/9;max-width:1920px;margin:auto;position:relative;border:1px solid #c2cfe8;background:var(--pale);overflow:hidden;box-shadow:0 18px 46px #1a315820}
+.slide{position:absolute;inset:0;padding:clamp(22px,3vw,62px) clamp(30px,4vw,85px);display:none;flex-direction:column;background:linear-gradient(148deg,#fff 0%,#f1f5ff 66%,#e5edff 100%)}.slide.active{display:flex}
+.slide-top{display:flex;justify-content:space-between;align-items:center;gap:24px;color:#3d547f;font-size:clamp(12px,1.2vw,22px);font-weight:650;text-transform:uppercase;letter-spacing:.14em}
+.logo{font-weight:800;text-transform:none;color:var(--navy);letter-spacing:-.035em;font-size:clamp(20px,1.9vw,34px)}.logo span{color:var(--royal)}
+.slide h2{font-family:Georgia,serif;font-size:clamp(37px,4vw,75px);line-height:1.07;font-weight:500;letter-spacing:-.027em;margin:clamp(20px,2.7vw,50px) 0 clamp(18px,2vw,38px);color:var(--navy)}
+.main-grid{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(275px,.62fr);gap:clamp(22px,3vw,58px);min-height:0;flex:1;align-items:stretch}
+.ui-shell{min-width:0;min-height:0;display:flex;flex-direction:column;padding:clamp(10px,1vw,17px);border-radius:16px;background:white;border:1px solid var(--line);box-shadow:0 14px 26px #1b356817}
+.ui-label{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:clamp(11px,1.1vw,17px);color:#2c466f;font-weight:700;margin-bottom:10px}
+.ui-art{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;overflow:hidden}
+.ui-art>img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+.knowledge-crops{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;height:100%;min-height:0}
+.knowledge-pane{display:flex;flex-direction:column;min-height:0;min-width:0}
+.knowledge-pane span{display:block;font-size:clamp(12px,1vw,16px);font-weight:750;color:#284779;margin-bottom:6px}
+.knowledge-pane img{display:block;width:100%;height:calc(100% - 26px);max-height:none;object-fit:cover;object-position:center top;border:1px solid var(--line);border-radius:6px}
+.knowledge-pane.bottom img{object-position:center bottom}
+.explain{align-self:center;min-width:0}
+.explain h3{font:600 clamp(21px,2.15vw,39px)/1.22 Georgia,serif;color:var(--royal);margin:0 0 clamp(15px,1.8vw,32px)}
+.explain ol{margin:0;padding:0;list-style:none;display:grid;gap:clamp(14px,1.65vw,28px)}
+.explain li{font-size:clamp(19px,1.7vw,31px);line-height:1.34;color:#243856;display:flex;gap:12px}
+.explain li b{display:inline-grid;place-items:center;flex:none;width:clamp(29px,2.2vw,40px);height:clamp(29px,2.2vw,40px);background:#dbe7ff;border-radius:50%;font-size:clamp(14px,1.2vw,20px);color:var(--royal)}
+.foot{margin-top:clamp(14px,2vw,36px);display:flex;justify-content:space-between;gap:20px;align-items:center;border-top:1px solid #cbd7ef;padding-top:12px;color:#546584;font-size:clamp(12px,1.06vw,18px)}
+.foot strong{color:var(--navy)}.foot .warning{color:#725f2d;font-size:.87em}
+.actions{max-width:1200px;margin:12px auto 15px;padding:0 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button{padding:11px 17px;border-radius:7px;border:1px solid #1947ba;color:white;background:#2252d4;font-weight:700;cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}button:focus-visible,a:focus-visible{outline:3px solid #e6a813;outline-offset:3px}
+.actions a{color:#204cbd;font-weight:650}.actions p{margin-left:auto;font-size:13px;color:#53627c}
+.disclosure{max-width:1200px;margin:0 auto 24px;padding:0 14px;font-size:13px;color:#42536f}
+
+/* Playback overlay: product evidence stays unchanged and subtitles are outside each screenshot. */
+.stage .slide{padding-bottom:clamp(102px,9.4vw,148px)}
+.subtitle-band{position:absolute;left:0;right:0;bottom:0;z-index:5;min-height:104px;padding:13px clamp(26px,4vw,65px) 16px;background:#101f41f5;color:white;display:flex;flex-direction:column;justify-content:center;gap:5px;border-top:3px solid #f5da64}
+.subtitle-label{font-size:clamp(10px,1vw,15px);letter-spacing:.13em;text-transform:uppercase;color:#d1dfff;font-weight:750}
+.subtitle-text{font-size:clamp(16px,1.75vw,29px);font-weight:600;line-height:1.26;text-wrap:balance;min-height:1.4em}
+.actions .secondary{background:white;color:#1b4199;border-color:#a6bae6}
+.actions .secondary[aria-pressed="true"]{background:#dce8ff}
+.actions .play{background:#103b9f;border-color:#103b9f}
+.actions .film-progress{flex:1 1 220px;min-width:130px;accent-color:#2252d4;cursor:pointer}
+.actions .runtime{color:#172440;font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}
+.actions .full-size{font-size:13px;flex:1 1 auto}
+.challenge-cta{display:none;margin-top:16px;padding:12px 18px;background:#103b9f;color:#fff;border-radius:8px;font-weight:750;text-decoration:none;max-width:max-content;box-shadow:0 6px 16px #1a315830}.challenge-cta.show{display:inline-flex}.challenge-cta:hover{background:#2252d4}
+.player-note{max-width:1200px;margin:0 auto 9px;padding:0 14px;font-size:13px;color:#42536f}
+#playerStatus{max-width:1200px;margin:0 auto 12px;padding:0 14px;font-size:13px;color:#324c79}
+@media(max-width:980px){.stage .slide{padding-bottom:113px}.subtitle-text{font-size:17px}.subtitle-band{min-height:108px}}
+@media(max-width:980px){.stage{min-width:860px}.slide h2{font-size:37px}.pagehead{margin-top:12px}}
+
+/* Independent sourced score evidence; never presented as if it were within the original screenshot. */
+.coaching-scores{border-top:1px solid #bfd0ef;padding-top:clamp(6px,.8vw,14px);margin-top:clamp(7px,1vw,17px);font-size:clamp(12px,1.05vw,18px);color:#21375c}
+.coaching-scores>div{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:3px 0;font-variant-numeric:tabular-nums}
+.coaching-scores strong{font-size:clamp(15px,1.3vw,22px);color:#144cab}
+.coaching-scores small{display:block;font-size:clamp(10px,.8vw,13px);line-height:1.28;margin-top:5px;color:#586782}
+@media(max-width:980px){.coaching-scores small{font-size:10px}.coaching-scores{font-size:12px}}
+
+/* Cue 2.7: reveal the real coaching-score panel in the SAME source image, no composite/cross-session asset. */
+.practice-zoom-source .ui-art>img{transition:transform .65s ease-out;transform-origin:right bottom}
+.practice-zoom-source.score-focus .ui-art>img{transform:scale(1.50)}
+@media(prefers-reduced-motion:reduce){.practice-zoom-source .ui-art>img{transition:none}}
+
+/* Responsive review: use normal flow at compact widths; no overlay on disclosures. */
+@media(max-width:1100px){
+.frame-scroll{overflow-x:visible;padding:0 10px}.stage{min-width:0;aspect-ratio:auto;overflow:visible}
+.stage .slide{position:relative;inset:auto;padding:18px 16px;min-width:0}
+.slide-top{gap:10px;flex-wrap:wrap}.slide h2{font-size:clamp(27px,5vw,37px);margin:16px 0}
+.main-grid{grid-template-columns:minmax(0,1fr);gap:16px}.ui-shell{padding:10px}.ui-label{flex-wrap:wrap;gap:5px}
+.ui-art{flex:none;min-height:0}.ui-art>img{width:100%;height:auto;max-height:none}
+.explain h3{margin:0 0 10px}.explain ol{gap:9px}.explain li{font-size:16px}
+.foot{flex-wrap:wrap;gap:6px;margin-top:15px}.challenge-cta{margin-top:12px}
+.subtitle-band{position:relative;min-height:104px;padding:12px 16px}.subtitle-text{font-size:17px}
+}
+/* Keep footer and CTA in their own row, including long desktop captions. */
+@media(min-width:1101px){
+.stage{display:grid;grid-template-rows:minmax(0,1fr) auto}
+.stage .slide{position:relative;inset:auto;padding-bottom:clamp(14px,1.5vw,26px);min-height:0}
+.subtitle-band{position:relative;min-height:104px}
+.explain ol{gap:clamp(8px,1vw,18px)}.explain li{font-size:clamp(17px,1.5vw,28px)}
+.slide h2{margin:clamp(12px,1.7vw,32px) 0 clamp(12px,1.5vw,30px)}
+.foot{margin-top:clamp(8px,1vw,18px);padding-top:8px}
+}
+details.disclosure summary{cursor:pointer;font-weight:600;color:#2c466f;font-size:14px}details.disclosure p{margin:8px 0 0;line-height:1.5}
+.skip-shortcut{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 16px;background:#f0f4ff;border:1px solid #cad7f3;border-radius:6px;font-size:14px;color:#2c466f;max-width:1200px;margin:0 auto 8px}.skip-shortcut a{color:#103b9f;font-weight:700;text-decoration:none}.skip-shortcut a:hover{text-decoration:underline}
+.slide h2,.explain h3{font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;letter-spacing:0}.slide-top,.subtitle-label{letter-spacing:.04em}.slide h2{font-size:clamp(29px,3.2vw,60px)}.subtitle-text{line-height:1.4}.explain li{line-height:1.5}@media(max-width:1100px){.slide h2{font-size:clamp(24px,5vw,34px)}}
+</style></head>
+<body>
+<header class="pagehead"><div><h1>四大工作室｜主管功能導覽</h1><p>從主管的角度介紹產品功能；以原始產品截圖及已標示的實戰介面重現畫面為例。</p></div><div>中文導覽 · 內部驗收版</div></header>
+<div class="skip-shortcut">時間有限？ <a href="manager-demo-review.html#make-the-call">直接體驗主管決策（英文互動頁） →</a> <span style="color:#536482">您隨時可以回來觀看完整導覽。</span></div>
+<div class="frame-scroll"><main class="stage" id="filmStage" aria-label="16:9 四大工作室影片預覽">
+<section class="slide active" data-name="Knowledge"><div class="slide-top"><div class="logo">AgentTraining<span>.ai</span></div><span>01 / Knowledge Studio 知識管理</span></div>
+<h2>讓企業核准的知識轉化為實戰訓練</h2><div class="main-grid">
+<figure class="ui-shell"><div class="ui-label"><span>實際產品介面 · 虛構資料</span><span id="knowledgeLabel">訓練流程</span></div>
+<div class="ui-art"><img id="knowledgeVisual" src="assets/studio-screenshots/PR80-K1-knowledge-four-step-workflow.png" alt="知識管理四步訓練流程"></div></figure>
+<aside class="explain"><h3>您的教材，由您審核。</h3><ol><li><b>1</b> 企業核准的培訓資料</li><li><b>2</b> AI 摘要與知識重點</li><li><b>3</b> 依企業教材生成練習草稿</li></ol></aside></div>
+<div class="foot"><strong>知識 → 練習</strong><span class="warning">虛構教材 · 須經主管審核</span></div>
+</section>
+<section class="slide" data-name="Practice"><div class="slide-top"><div class="logo">AgentTraining<span>.ai</span></div><span>02 / Practice Studio 實戰訓練</span></div>
+<h2>從知道，走向做到</h2><div class="main-grid">
+<figure class="ui-shell practice-zoom-source"><div class="ui-label"><span>單次虛構練習 · 產品介面重現 · 來源已核對</span><span>整體評分 82 / 100</span></div>
+<div class="ui-art"><img src="assets/studio-screenshots/PR80-Practice-Source-ReRender-1520x691.webp" alt="單次虛構保費異議練習的介面重現：AI 客戶、學員回答及客戶追問；整體 82、同理心 80、產品準確性 72、成交技巧 70；整體分數不是三項平均值。"></div></figure>
+<aside class="explain"><h3>學習、應用、輔導。</h3><ol><li><b>1</b> 設定學習目標</li><li><b>2</b> 預演客戶異議</li><li><b>3</b> 輔導同理心、產品準確性及成交技巧</li></ol></aside></div>
+<div class="foot"><strong>實戰練習 → 輔導依據</strong><span class="warning">模擬練習 · 介面重現 · 分數不能預測成交；82 是整體評估，並非三項分數的平均值</span></div>
+</section>
+<section class="slide" data-name="Client"><div class="slide-top"><div class="logo">AgentTraining<span>.ai</span></div><span>03 / Client Studio 客戶管理</span></div>
+<h2>為下一次客戶面談做好準備</h2><div class="main-grid">
+<figure class="ui-shell"><div class="ui-label"><span>實際產品介面 · Elena Rivera（示範）</span><span>虛構案件</span></div>
+<div class="ui-art"><img src="assets/studio-screenshots/PR75-Client-Studio.webp" alt="虛構 Elena Rivera 案件，展示需求、異議、跟進及開始練習。"></div></figure>
+<aside class="explain"><h3>從客戶案件到針對性演練。</h3><ol><li><b>1</b> 案件清單與狀態</li><li><b>2</b> 需求、異議及後續跟進</li><li><b>3</b> 開始針對性練習</li></ol></aside></div>
+<div class="foot"><strong>客戶情境 → 實戰練習</strong><span class="warning">虛構案例 · 瀏覽器本機記錄 · 不分析真實通話</span></div>
+</section>
+<section class="slide" data-name="Leadership"><div class="slide-top"><div class="logo">AgentTraining<span>.ai</span></div><span>04 / Leadership Studio 主管管理</span></div>
+<h2>AI 提出建議，您作出決策。</h2><div class="main-grid">
+<figure class="ui-shell"><div class="ui-label"><span>實際產品介面 · 虛構學員</span><span>主管工作區</span></div>
+<div class="ui-art"><img src="assets/studio-screenshots/PR75-Leadership-Studio.webp" alt="主管管理畫面：指派練習、目前任務與聯絡學員。"></div></figure>
+<aside class="explain"><h3>讓證據轉化為行動。</h3><ol><li><b>1</b> 檢視學員表現</li><li><b>2</b> 指派與追蹤練習</li><li><b>3</b> 聯絡並輔導學員</li></ol></aside></div>
+<div class="foot"><strong>主管管理 → 下一項任務 → 實戰練習</strong><span class="warning">虛構學員資料 · 未驗證跨裝置訊息送達</span></div>
+<a id="challengeLink" class="challenge-cta" href="manager-demo-review.html?tour=complete#make-the-call">進入主管決策體驗（英文互動頁） →</a>
+</section>
+<div class="subtitle-band" aria-live="polite" aria-atomic="true" aria-label="當前旁白與字幕"><span class="subtitle-label" id="subtitleLabel">知識管理 · 中文字幕</span><p class="subtitle-text" id="subtitleText">按下播放，開始四大工作室的中文導覽。</p></div>
+</main></div>
+<nav class="actions" aria-label="語音導覽播放器控制">
+  <button id="play" class="play" type="button" aria-label="播放導覽">▶ 播放導覽</button>
+  <button id="restart" class="secondary" type="button">↻ 重新開始</button>
+  <button id="previous" class="secondary" type="button">← 上一工作室</button>
+  <button id="next" class="secondary" type="button">下一工作室 →</button>
+  <label for="filmProgress" class="runtime" id="clock">00:00</label>
+  <input class="film-progress" id="filmProgress" type="range" min="0" max="31" step="1" value="0" aria-label="跳轉至字幕，共 32 段">
+  <button id="voiceToggle" class="secondary" type="button" aria-pressed="true">🔊 語音開啟</button>
+  <a class="full-size" id="original" href="assets/studio-screenshots/PR80-K1-knowledge-four-step-workflow.png" target="_blank" rel="noopener">查看原始畫面</a>
+  <p id="position" aria-live="polite">工作室 1 / 4 · 知識管理</p>
+</nav>
+<p class="player-note">此為繁體中文導覽驗收版。按下播放可使用瀏覽器中文朗讀及字幕，亦可逐章觀看。並非已製作完成的 MP4 或專業配音影片；原始產品截圖保留英文，後續互動頁目前仍為英文。</p>
+<p id="playerStatus" role="status" aria-live="polite">準備就緒。語音需要點擊及瀏覽器支援；無聲時仍可閱讀字幕。</p>
+<details class="disclosure"><summary>資料來源與展示限制 ▸</summary><p>本導覽依據 PR75 的產品功能與主管價值敘事。Knowledge 的三張截圖來自 11 月 27 日正式產品登入後的虛構資料測試，電子郵件標籤已遮蔽；各畫面為獨立擷取，不是連續錄影。1.6 顯示帶來源章節的生成情境，不代表每個主張均已獨立核實，也不證明任務已完整指派。Practice 為 11 月 26 日單次虛構測試的原始 1520×691 產品介面重現檔，並非未經修改的瀏覽器截圖；對話與評分出自同一次練習。Client 與 Leadership 使用 PR75 原始截圖。各例獨立且虛構，並非同一客戶的完整流程，不證明真實成交或結果；不宣稱自動評定個別學員知識重要性或關聯性、不宣稱錄製真實通話、Client 記錄限瀏覽器本機，跨裝置訊息持久性未驗證。AI 客戶探索與理解地圖仍屬獨立 PR74 預覽。語音品質及時間取決於瀏覽器；正式製作前須錄製核准旁白、核對字幕與畫面同步，並進行手機、部署及獨立驗收。</p></details>
+<script>
+
+(function(){
+  'use strict';
+  const scenes=Array.from(document.querySelectorAll('.slide'));
+  const names=['Knowledge','Practice','Client','Leadership'];
+  const scripts={"zh":[["David 面對兩扇關閉的門。他的主管看不見門後發生了什麼。您如何輔導一場自己從未見過的對話？","沒有錄下的客戶面談無法重播。但您可以讓顧問在下一次面談前做好準備，並檢視他們的練習表現。","第一，知識管理工作室。您的顧問是在學習真正重要的知識，還是只完成了一門又一門課程？","從貴公司核准的產品指南、核保規則、保險公司最新資訊及培訓流程開始。","AI 摘要資料並提取重點，幫助您判斷哪些知識對團隊重要，哪些與個別學員的需要相關。","AI 還可以依同一份資料擬定練習情境，提供可供您檢視的來源章節。企業知識，成為實戰練習的起點。","您審核草稿、核准訓練內容，並決定指派哪些練習。企業知識由此轉化為可以執行的訓練任務。","然而，知道正確答案，與客戶提出異議時能夠恰當地回答，是兩件不同的事。"],["第二，實戰訓練工作室。把顧問知道的知識，轉化為他們真正能運用的能力。","不用死背銷售話術。顧問可以在正式面談之前，先與 AI 客戶預演困難的對話。","想想 Michael 的家庭預算。這裡展示的，正是這一類對話的實戰演練。","AI 客戶認為，每月一百八十美元的保費太高了。","顧問沒有急著爭辯價格，而是先了解客戶能接受的預算，以及最希望保障的是什麼。","客戶談到了預算、房屋貸款，以及兩個需要保障的孩子。顧問因而可以提出更切合需要的問題。","在這次模擬練習中，AI 教練給出的同理心與關係建立分數是八十，產品準確性七十二，成交技巧七十。","這些分數不是對顧問的最終判定，而是幫助您找出輔導方向。但不同客戶會帶來不同的挑戰。"],["第三，客戶管理工作室。您的顧問是否真正為這一位客戶做好準備，而不只是熟悉某一類異議？","想想 Richard。十五年的創業歷程之後，他有了新的合夥人和新的顧慮。他需要被理解，而不是再聽一番推銷。","客戶記錄可以告訴您該跟進誰。但您的顧問準備好進行那場對話了嗎？","客戶管理工作室集中整理客戶需求、目前的異議、案件狀態，以及下一次跟進。","透過開始練習功能，系統依記錄中的客戶顧慮選擇相關練習，或建立以案件為基礎的預演。","顧問因此能夠在下次面談前，練習探索問題、解釋選項，以及回應異議。","對主管而言，目的不只是追蹤商機，更是培養顧問負責任地推進案件所需要的能力。","知識、演練與客戶情境，使您的輔導更有方向。接下來，您如何將這些資訊轉化為管理決策？"],["第四，主管管理工作室。在無聲的挫折成為離開團隊的理由之前，誰需要您的協助？","練習結果、訓練任務及輔導跟進，讓您看到課程完成清單之外的證據。","檢視學員表現、指派針對性練習，並透過聯絡學員功能進行後續輔導。","AI 回饋幫助您發現練習中的能力缺口。是立即輔導、蒐集更多證據，還是指派另一項練習，由您決定。","檢視下一次練習，看看同樣的困難是否仍然存在，並據此調整輔導計畫。","這就是團隊成長與人才留任中樞：企業知識、實戰能力、客戶準備與針對性輔導，共同帶動下一輪能力發展。","AI 提出建議，您作出決策。","現在，請您坐上主管的席位。五位顧問，五份看似良好的培訓報告，三十分鐘的輔導時間。David 就在其中。您會先輔導誰？"]]};
+  const $=id=>document.getElementById(id);
+  const speechOK='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+  const cuesPerScene=8,totalCues=scenes.length*cuesPerScene;
+  const lang='zh';
+  const namesZh=['知識管理','實戰訓練','客戶管理','主管管理'];
+  let index=0,cue=0,playing=false,completed=false,voiceEnabled=speechOK;
+  let token=0,timer=null,watchdog=null,clockTimer=null,elapsedMs=0,startedAt=0;
+  const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+  const ftime=ms=>{const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+  function chooseVoice(){
+    if(!speechOK)return null;
+    const voices=speechSynthesis.getVoices();
+    const prefix=lang==='zh'?'zh':'en';
+    return voices.find(v=>v.lang.toLowerCase().startsWith(lang==='zh'?'zh-cn':'en-us'))
+      ||voices.find(v=>v.lang.toLowerCase().startsWith(prefix))||null;
+  }
+  function stopCurrent(){
+    token++;
+    if(timer!==null){clearTimeout(timer);timer=null}
+    if(watchdog!==null){clearTimeout(watchdog);watchdog=null}
+    if(speechOK)try{speechSynthesis.cancel()}catch(e){}
+  }
+  function render(){
+    scenes.forEach((scene,i)=>{scene.classList.toggle('active',i===index);scene.setAttribute('aria-hidden',String(i!==index))});
+    const practiceFigure=scenes[1].querySelector('.practice-zoom-source');
+    if(practiceFigure)practiceFigure.classList.toggle('score-focus',index===1&&cue===6);
+    $('challengeLink').classList.toggle('show',index===3&&(cue===7||completed));
+    $('previous').disabled=index===0;
+    $('next').disabled=index===scenes.length-1;
+    $('position').textContent='工作室 '+(index+1)+' / '+scenes.length+' · '+namesZh[index]+' · 字幕 '+(cue+1)+' / '+cuesPerScene;
+    const knowledgeFrames=[
+      ['K1-knowledge-four-step-workflow.png','訓練流程','知識管理：加入資料、AI 分析、主管審核、指派練習'],
+      ['K2-K6-ai-summary-and-practice-draft-review.png','AI 摘要與主管審核','AI 摘要、重點及待主管審核的練習草稿'],
+      ['K4-K5-ai-generated-source-grounded-scenarios.png','AI 生成情境及來源章節','生成情境，含 Application Review Priorities 及 Case B 來源章節']
+    ];
+    const k=knowledgeFrames[cue<=3?0:cue===4||cue>=6?1:2];
+    const ksrc='assets/studio-screenshots/PR80-'+k[0];
+    if(index===0){const img=$('knowledgeVisual');if(img.getAttribute('src')!==ksrc)img.src=ksrc;img.alt=k[2];$('knowledgeLabel').textContent=k[1];}
+    $('original').href=index===0?ksrc:index===1?'assets/studio-screenshots/PR80-Practice-Source-ReRender-1520x691.webp':'assets/studio-screenshots/PR75-'+names[index]+'-Studio.webp';
+    $('subtitleLabel').textContent=namesZh[index]+' · 中文字幕';
+    $('subtitleText').textContent=scripts[lang][index][cue];
+    $('filmProgress').value=String(index*cuesPerScene+cue);
+    $('clock').textContent=ftime(elapsedMs+(playing?Date.now()-startedAt:0));
+    $('play').textContent=playing?'Ⅱ 暫停':completed?'▶ 重播':'▶ '+(elapsedMs?'繼續':'播放導覽');
+    $('play').setAttribute('aria-label',playing?'暫停導覽':'播放導覽');
+    $('voiceToggle').textContent=voiceEnabled?'🔊 語音開啟':'🔇 語音關閉';
+    $('voiceToggle').setAttribute('aria-pressed',String(voiceEnabled));
+  }
+  function setStatus(s){$('playerStatus').textContent=s}
+  function finish(){
+    stopCurrent();
+    if(playing)elapsedMs+=Date.now()-startedAt;
+    playing=false;completed=true;render();
+    setStatus('四大工作室導覽完成。您可進入英文主管決策互動體驗，或重新播放。');
+  }
+  function nextCue(){
+    if(!playing)return;
+    if(cue+1<cuesPerScene)cue++;
+    else if(index+1<scenes.length){index++;cue=0}
+    else{finish();return}
+    beginCue();
+  }
+  function silentCue(){
+    const t=scripts[lang][index][cue];
+    const duration=lang==='en'
+      ?clamp(1100+t.trim().split(/\s+/).length*450,6000,18000)
+      :clamp(1400+t.length*180,5500,18000);
+    timer=setTimeout(()=>{timer=null;nextCue()},duration);
+    setStatus('正在播放無聲字幕。您可隨時開啟語音。');
+  }
+  function beginCue(){
+    stopCurrent();render();
+    if(!playing)return;
+    if(!voiceEnabled||!speechOK){silentCue();return}
+    const own=token,text=scripts[lang][index][cue];
+    try{
+      const u=new SpeechSynthesisUtterance(text);
+      u.lang=lang==='en'?'en-US':'zh-CN';
+      u.rate=0.93;
+      const v=chooseVoice();if(v)u.voice=v;
+      u.onend=()=>{if(own!==token||!playing)return;timer=setTimeout(()=>{timer=null;nextCue()},360)};
+      u.onerror=(e)=>{
+        if(own!==token||!playing)return;
+        voiceEnabled=false;stopCurrent();render();
+        setStatus('瀏覽器語音無法使用（'+(e.error||'語音錯誤')+'）。字幕將繼續播放。');
+        silentCue();
+      };
+      speechSynthesis.speak(u);
+      watchdog=setTimeout(()=>{
+        if(own!==token||!playing)return;
+        voiceEnabled=false;stopCurrent();render();
+        setStatus('瀏覽器朗讀中斷，改為定時字幕。');
+        silentCue();
+      },45000);
+      setStatus('正在播放中文語音及字幕，實際時間取決於系統語音。');
+    }catch(e){
+      voiceEnabled=false;render();
+      setStatus('無法啟動瀏覽器語音，仍可觀看字幕。');
+      silentCue();
+    }
+  }
+  function pause(){
+    if(!playing)return;
+    elapsedMs+=Date.now()-startedAt;playing=false;
+    stopCurrent();render();
+    setStatus('已暫停。繼續時將從目前句子的開頭播放。');
+  }
+  function play(){
+    if(playing){pause();return}
+    if(completed){index=0;cue=0;elapsedMs=0;completed=false}
+    playing=true;startedAt=Date.now();beginCue();render();
+  }
+  function seek(scene,caption=0){
+    const wasPlaying=playing;stopCurrent();
+    index=clamp(scene,0,scenes.length-1);
+    cue=clamp(caption,0,cuesPerScene-1);
+    completed=false;render();
+    if(wasPlaying)beginCue();
+    else setStatus('已選擇'+namesZh[index]+'，字幕 '+(cue+1)+'。按播放可朗讀。');
+  }
+  $('play').addEventListener('click',play);
+  $('restart').addEventListener('click',()=>{pause();index=0;cue=0;elapsedMs=0;completed=false;play()});
+  $('previous').addEventListener('click',()=>seek(index-1));
+  $('next').addEventListener('click',()=>seek(index+1));
+  $('filmProgress').addEventListener('input',e=>{const n=Number(e.target.value);seek(Math.floor(n/cuesPerScene),n%cuesPerScene)});
+  $('voiceToggle').addEventListener('click',()=>{
+    voiceEnabled=speechOK&&!voiceEnabled;
+    if(playing)beginCue();else render();
+    setStatus(voiceEnabled?'中文語音已開啟，按播放或繼續朗讀目前字幕。':'語音已關閉，仍可播放定時字幕。');
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)pause()});
+  document.addEventListener('keydown',e=>{if(e.target.closest('button,input,a'))return;if(e.code==='Space'){e.preventDefault();play()}});
+  clockTimer=setInterval(()=>{if(playing)$('clock').textContent=ftime(elapsedMs+Date.now()-startedAt)},300);
+  if(!speechOK){voiceEnabled=false;$('voiceToggle').disabled=true;setStatus('此瀏覽器不支援語音合成，仍可播放字幕與畫面。')}
+  render();
+})();
+
+</script></body></html>
