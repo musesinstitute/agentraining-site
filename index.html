@@ -978,28 +978,265 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 <script>
+const indexZhRaw = {
+  "Four Studios": "四大工作室",
+  "Features": "平台功能",
+  "Pricing": "價格方案",
+  "Enterprise": "企業方案",
+  "Industries": "適用產業",
+  "EN": "EN",
+  "Sign In": "登入",
+  "Book Team Demo": "預約團隊展示",
+  "🏆 Enterprise Sales Capability Platform": "🏆 企業銷售能力平台",
+  "Train Every Advisor.": "訓練每一位顧問。",
+  "Coach Every Manager.": "輔導每一位主管。",
+  "Advance Every Client.": "推進每一位客戶。",
+  "AgentTraining.ai connects real client cases, company knowledge, personalized practice, and manager coaching into one continuous sales capability system.": "AgentTraining.ai 把真實客戶案例、企業知識、個性化練習與主管輔導連接起來，形成一套持續運轉的銷售能力系統。",
+  "Built for individual advisors, sales teams, and enterprise leaders.": "無論您是個人顧問、銷售團隊還是企業主管，都可以從這裡開始。",
+  "Start a Team Pilot →": "開始團隊試點 →",
+  "Try Individual Practice": "體驗個人實戰練習",
+  "Insurance-first &nbsp;·&nbsp; English + 繁體中文 &nbsp;·&nbsp; Individual and team pathways": "以保險業為核心 · 支援英文與繁體中文 · 個人與團隊皆可使用",
+  "Real Client Cases": "真實客戶案例",
+  "Start with the conversations your advisors actually face.": "從顧問實際面對的客戶對話出發。",
+  "Personalized Practice": "個性化練習",
+  "Target the capability gap behind each client challenge.": "針對每項客戶挑戰背後的能力缺口進行訓練。",
+  "Company Knowledge": "企業知識",
+  "Align coaching with your products, methods, and standards.": "讓輔導與貴公司的產品、方法及標準保持一致。",
+  "Manager Visibility": "主管掌握進度",
+  "Know who needs help and what should happen next.": "了解誰需要協助，以及下一步應採取什麼行動。",
+  "⚔️ Our Exclusive Method": "⚔️ 我們的獨特訓練方法",
+  "Practicing Alone With AI Won't Make You Better.": "單靠 AI 角色扮演，並不等於能力提升。",
+  "Training Here Will.": "有標準、有回饋的訓練才是關鍵。",
+  "You can open ChatGPT right now and roleplay a sales call. It will tell you \"great job.\" It has no idea what good actually looks like in your industry — and it has no consistent standard to measure you against.": "您現在就可以打開 ChatGPT 模擬銷售對話。但一般對話工具未必掌握您所在產業的優秀表現標準，也不一定提供一致的評估尺度。",
+  "⚠️ That's not training. That's rehearsing in the dark. The difference is what happens after you respond.": "⚠️ 缺乏評估標準的演練，難以知道自己究竟進步了多少。真正的差別在於每次回答之後，您能獲得什麼樣的回饋。",
+  "Any Generic AI Chatbot": "一般 AI 聊天工具",
+  "Improvises — no consistent standard": "即興對話，缺乏固定評估標準",
+  "Tells you \"great job\" regardless": "容易給出泛泛的稱讚",
+  "Can't evaluate if you actually understood the client": "未必能評估您是否真正理解客戶",
+  "No industry-specific objection knowledge": "缺乏針對產業異議的專門設計",
+  "Session 1 and session 100 scored the same way: not at all": "難以用一致標準比較第一次與第一百次練習",
+  "AgentTraining AI": "AgentTraining AI",
+  "Same scoring framework every session": "每次練習採用一致的評分架構",
+  "Scores whether you understood before you persuaded": "評估您是否先理解客戶，再提出說服理由",
+  "Flags when you assumed instead of listened": "指出您何時以主觀假設取代傾聽",
+  "Built on real insurance, real estate &amp; wellness objections": "以保險、房地產及健康產業的常見異議為基礎",
+  "Catches the habits no one else is correcting anymore": "幫助發現平時容易被忽略的溝通習慣",
+  "EASTERN STRATEGY": "東方策略",
+  "知己知彼 — Understand Before You Persuade": "知己知彼——先理解，再說服",
+  "Sun Tzu: victory comes from understanding your counterpart first. Our AI coach scores whether you understood the client's real concern before you tried to move them — not just whether you sounded confident.": "孫子兵法強調，先了解對方，才能掌握策略。我們的 AI 教練評估您是否先了解客戶真正的顧慮，而不只看您的表達是否自信。",
+  "WESTERN INFLUENCE": "西方影響力",
+  "Dale Carnegie — Let Them Arrive at \"Yes\"": "戴爾・卡內基——讓客戶自己找到答案",
+  "Real influence comes from genuine interest, not pressure. Our scoring rewards agents who guide clients to their own conclusion — not agents who argue their way to a close.": "真正的影響力來自真誠的關心，而不是施壓。我們的評估著重於顧問能否引導客戶形成自己的判斷，而非以辯論促成交易。",
+  "This applies equally to a brand-new agent and a 15-year veteran.": "無論是新進顧問，還是擁有十五年經驗的資深業務員，都適用。",
+  "Experienced agents lose major deals not because they don't know enough — but because experience creates blind spots no one corrects anymore. Our scoring catches what self-assessment misses. Every time.": "資深顧問有時失去重要商機，不是因為知識不足，而是經驗可能形成不易察覺的盲點。一致的評估標準有助於發現自我檢視容易忽略的問題。",
+  "One Continuous Capability System": "一套持續運轉的能力提升系統",
+  "Four Studios. One team improvement cycle.": "四大工作室，一個團隊成長循環。",
+  "Move from a real client challenge to targeted practice, company-aligned coaching, and a clear leadership action.": "從真實客戶挑戰出發，連結針對性練習、符合企業標準的輔導，以及明確的主管行動。",
+  "Practice Studio": "Practice Studio｜實戰訓練",
+  "LIVE": "已上線",
+  "Give every advisor a safe place to prepare for difficult conversations and receive consistent feedback.": "讓每位顧問在安全的環境中預演困難對話，並獲得一致的回饋。",
+  "Industry-specific role-play": "依產業設計的角色扮演",
+  "Immediate scorecard and coaching": "即時評分與輔導建議",
+  "English and Traditional Chinese": "支援英文與繁體中文",
+  "Repeat safely before the real meeting": "在正式面談前反覆練習",
+  "Client Studio": "Client Studio｜客戶管理",
+  "TEAM PILOT": "團隊試點",
+  "Turn a real client objection into preparation for the advisor's next conversation and next action.": "將真實客戶提出的異議，轉化為下一次對話與後續行動的準備。",
+  "Capture needs, objections, and status": "記錄需求、異議與案件狀態",
+  "Connect cases to relevant practice": "將案件連結至相關練習",
+  "Prepare follow-up conversations": "準備後續客戶對話",
+  "Keep the client outcome in view": "持續關注客戶案件進展",
+  "Knowledge Studio": "Knowledge Studio｜知識管理",
+  "Bring company products, training methods, and compliance boundaries into the coaching process.": "將公司產品、培訓方法與合規界線納入輔導流程。",
+  "Company training materials": "企業培訓資料",
+  "Product and process knowledge": "產品與業務流程知識",
+  "Approved sales standards": "經企業核准的銷售標準",
+  "Reusable successful practices": "可重複使用的成功實務",
+  "Leadership Studio": "Leadership Studio｜主管管理",
+  "Help leaders see capability gaps, assign the right practice, and review what happens next.": "幫助主管掌握能力缺口、指派適合的練習，並檢視後續進展。",
+  "See who needs help": "了解誰需要協助",
+  "Identify the specific skill gap": "找出具體能力缺口",
+  "Assign focused practice": "指派針對性練習",
+  "Review progress with the team": "與團隊檢視進步情況",
+  "Powered by Advanced AI": "AI 技術支援",
+  "The technology behind every training session": "每次訓練背後的技術",
+  "Four AI capabilities work together to make every practice session as close to a real sales call as possible.": "四項 AI 能力協同運作，讓練習更貼近真實銷售對話。",
+  "Contextual AI Conversation": "理解上下文的 AI 對話",
+  "Our AI understands the full context of your conversation — not just the last message. It responds the way a real prospect would, tracking what you've said and holding you accountable.": "AI 根據整段對話的脈絡回應，而不只依據最後一句話，模擬潛在客戶的反應，並針對您先前的說法繼續追問。",
+  "Remembers your earlier claims in the conversation": "記住同一對話中先前的說法",
+  "Catches vague or unsupported statements": "辨識含糊或缺乏支持的陳述",
+  "Drives toward natural conversation flow": "引導自然的對話流程",
+  "Multi-turn dialogue that evolves realistically": "多輪對話隨情境推進",
+  "Behavioral Analysis": "溝通行為分析",
+  "After each session, AI evaluates the quality of your communication — not just what you said, but how effectively you built trust, handled pushback, and moved toward a close.": "每次練習結束後，AI 評估您的溝通品質，包括建立信任、處理異議，以及引導下一步的方式。",
+  "Objection handling effectiveness score": "異議處理能力評估",
+  "Empathy and rapport measurement": "同理心與關係建立評估",
+  "Question quality assessment": "提問品質評估",
+  "Closing confidence rating": "促成下一步的能力評估",
+  "Industry Intelligence": "產業專業知識",
+  "The AI is trained with deep knowledge of insurance, real estate, and technology sales — including product specifics, compliance language, and the objections real buyers actually raise.": "AI 結合保險、房地產與科技銷售的產業知識，包括產品內容、合規用語與常見客戶異議。",
+  "IUL, whole life, annuity product knowledge built in": "涵蓋指數型萬能壽險（IUL）、終身壽險與年金知識",
+  "Real estate negotiation dynamics": "房地產談判情境",
+  "SaaS buying committee behavior": "SaaS 企業採購決策情境",
+  "Compliance-aware conversation guardrails": "具合規意識的對話界線",
+  "Adaptive Difficulty": "循序提升的練習難度",
+  "The AI adjusts scenario complexity based on how you perform. Beginners get foundational objections. Experienced agents face sophisticated, multi-layered resistance.": "依據訓練表現調整情境複雜度。新人面對基礎異議，資深顧問則可挑戰更複雜的阻力。",
+  "Beginner to advanced difficulty levels": "從基礎到進階的難度",
+  "Targeted scenario selection by weak area": "針對弱項選擇情境",
+  "Progress tracking across sessions": "跨練習檢視進步情況",
+  "Personalized improvement suggestions": "個性化改善建議",
+  "The Team Capability Loop": "團隊能力提升閉環",
+  "From a real client challenge to a better next action": "從真實客戶挑戰，到更好的下一步行動",
+  "Start small: one team, one recurring capability gap, and one measurable outcome.": "從小規模開始：一個團隊、一項反覆出現的能力缺口、一個可衡量的目標。",
+  "Capture the Challenge": "掌握挑戰",
+  "Start with a real objection or client conversation your advisors repeatedly face.": "從顧問反覆面對的真實客戶異議或對話開始。",
+  "Practice the Conversation": "預演對話",
+  "Turn that challenge into focused role-play before the next real client interaction.": "在下一次正式客戶互動前，將挑戰轉化為針對性的角色扮演。",
+  "Coach to Your Standard": "依照企業標準輔導",
+  "Use structured feedback and, during a team pilot, align coaching with company knowledge.": "使用結構化回饋；在團隊試點期間，結合企業知識進行輔導。",
+  "Identify the Gap": "辨識能力缺口",
+  "See whether the advisor needs help with discovery, trust, objections, or next-step discipline.": "了解顧問在需求探索、信任建立、異議處理或推進下一步方面是否需要協助。",
+  "Lead the Next Action": "引導下一步",
+  "Give the advisor focused follow-up and review whether performance improves over time.": "為顧問安排明確的後續行動，並檢視表現是否逐步改善。",
+  "Purpose-built for your sector": "為不同產業量身打造",
+  "Generic sales training misses the specific objections, regulations, and buyer psychology of your industry. We don't.": "一般銷售訓練往往忽略不同產業的異議、法規與客戶心理；我們著重這些差異。",
+  "🏦 Insurance": "🏦 保險",
+  "Practice the most complex conversations in financial sales — from product explanation to objection handling to closing.": "練習金融保險銷售中的複雜對話，從產品說明、異議處理到促成下一步。",
+  "Life Insurance (Whole Life, Term, IUL)": "人壽保險（終身、定期及 IUL）",
+  "Annuity &amp; Retirement Planning": "年金與退休規劃",
+  "Health Insurance": "健康保險",
+  "SOON": "即將推出",
+  "Medicare &amp; Senior Markets": "Medicare 與銀髮市場",
+  "🏠 Real Estate": "🏠 房地產",
+  "Buyer consultations, listing presentations, price reduction conversations. Train for competitive markets and difficult sellers.": "練習買方諮詢、委託銷售簡報及價格調整對話，為競爭市場與困難情境做好準備。",
+  "Buyer Consultations": "買方諮詢",
+  "Listing Presentations": "委託銷售簡報",
+  "Price &amp; Objection Handling": "價格與異議處理",
+  "🌿 Health &amp; Wellness": "🌿 健康與養生",
+  "Build trust in a skeptical market. Practice handling effectiveness doubts, price resistance, and competing claims — without making promises you can't keep.": "在持懷疑態度的市場中建立信任，練習回應效果疑慮、價格異議及競爭產品主張，避免無法兌現的承諾。",
+  "Trust &amp; Effectiveness Objections": "信任與效果疑慮",
+  "Price &amp; Value Conversations": "價格與價值對話",
+  "Nutritional &amp; Supplement Sales": "營養與保健品銷售",
+  "Wellness Service Consultations": "健康服務諮詢",
+  "💻 Technology": "💻 科技",
+  "SaaS demos, ROI justification, multi-stakeholder selling. Practice with skeptical IT directors and budget-conscious CFOs.": "練習 SaaS 產品展示、投資回報說明與多方決策的銷售對話，應對審慎的 IT 主管及重視預算的財務主管。",
+  "SaaS Product Demos": "SaaS 產品展示",
+  "ROI &amp; Budget Conversations": "投資回報與預算對話",
+  "Enterprise Multi-Stakeholder": "企業多方決策情境",
+  "Pilot Evidence": "試點成效依據",
+  "What a focused pilot measures": "小規模試點衡量什麼？",
+  "Agree on the capability gap first, then review observable practice evidence instead of relying on impressions.": "先共同確定能力缺口，再依可觀察的練習證據評估，而不是只憑印象。",
+  "Practice participation": "練習參與情況",
+  "Who completed the assigned scenario, when it was completed, and whether the requested practice length was followed.": "誰完成了指派情境、何時完成，以及是否符合要求的練習長度。",
+  "Demonstrated capability": "實際展現的能力",
+  "Rubric scores, coach summary, and the complete transcript that supports each evidence-based observation.": "評分標準、教練摘要，以及支持各項觀察的完整對話紀錄。",
+  "Next coaching action": "下一步輔導行動",
+  "The specific follow-up a manager assigns, followed by comparable evidence that shows whether performance is improving.": "主管指派具體後續訓練，並以可比較的練習證據檢視表現是否改善。",
+  "🌏 &nbsp; AgentTraining AI supports": "🌏 AgentTraining AI 支援",
+  "English": "英文",
+  "and": "與",
+  "Traditional Chinese (繁體中文)": "繁體中文",
+  "— built for US, Hong Kong, and Singapore markets.": "——面向美國、香港及新加坡市場。",
+  "Common Questions": "常見問題",
+  "Before you ask, we'll answer": "您可能想問的問題",
+  "Including the question every skeptical agent asks first.": "包括對 AI 訓練最常見的疑問。",
+  "Why should I use your platform instead of just opening ChatGPT or Claude myself and practicing?": "為什麼不直接打開 ChatGPT 或 Claude 自己練習，而要使用您的平台？",
+  "You can absolutely improvise a roleplay with any general AI chatbot — but improvising isn't the same as training. A generic chatbot doesn't know what \"good\" looks like in an insurance or real estate sales conversation, won't push back the way a real skeptical client does, and at the end it will just tell you \"great job\" without telling you why or what to fix. AgentTraining AI scores every response against a consistent framework built on Sun Tzu's strategic thinking and Dale Carnegie's principles of influence — the same standard every time, so your progress is actually measurable instead of just a feeling.": "您當然可以使用一般 AI 聊天工具模擬對話，但即興演練不等於有系統的訓練。一般工具未必有保險或房地產專用的評估標準，也可能只給出籠統的稱讚，沒有清楚指出改善方向。AgentTraining AI 採用以孫子兵法的策略思維及卡內基的影響力原則為基礎的一致評分架構，讓進步有可比較的依據，而不只是感覺。",
+  "I've been selling for 10 years. Isn't this just for new agents?": "我已經做了十年銷售，這是不是只適合新人？",
+  "No. The scoring framework doesn't get easier or simpler based on experience — it's the same standard for everyone. Veteran agents often discover their blind spots are in places they stopped paying attention to years ago: jumping to persuasion before fully understanding an objection, or pushing toward a close instead of letting the client arrive there themselves. Practicing against a consistent standard is valuable precisely because experience can create bad habits that nobody is correcting anymore.": "不是。評估架構並不因經驗而降低標準。資深顧問有時會忽略早已習以為常的盲點，例如還未理解異議便急於說服，或在客戶未做好準備時推進交易。以一致標準練習，有助於發現平時無人提醒的溝通習慣。",
+  "How is the AI client different from a real client?": "AI 客戶和真實客戶有什麼不同？",
+  "It isn't trying to be identical — it's trying to be useful. The AI is built with industry-specific knowledge (life insurance, annuities, real estate negotiation) and responds the way real clients actually push back, not with generic objections. You can fail safely here, as many times as you need to, before that same conversation happens with a real client and real money on the line.": "目標不是完全複製真人，而是提供有用的練習。AI 結合人壽保險、年金、房地產談判等產業知識，模擬常見客戶異議。您可以在安全的環境中反覆練習、犯錯及修正，再面對真實客戶。",
+  "What if I don't like the feedback I get?": "如果我不認同 AI 給出的回饋呢？",
+  "Then it's doing its job. The point of structured feedback isn't to make you feel good — it's to show you specifically where the conversation went off track, so you can fix it before it costs you a real deal. Every session includes both what you did well and what to improve.": "結構化回饋的目的，是指出具體可改善之處，而不只是給予稱讚。每次練習同時呈現做得好的地方與改善建議。您可以檢視證據，並由主管或本人作出判斷。",
+  "For Teams &amp; Enterprises": "面向團隊與企業",
+  "Know Who Needs Help, What They Need, and What Happens Next.": "了解誰需要協助、需要什麼協助，以及下一步怎麼做。",
+  "Move beyond course completion. Connect the client challenges your team faces with targeted practice, clear capability gaps, and the leader's next coaching action.": "超越課程完成率。把團隊面對的客戶挑戰與針對性練習、明確的能力缺口及主管後續輔導行動連結起來。",
+  "See the Capability Gap": "掌握能力缺口",
+  "Identify whether an advisor needs help with discovery, trust, objections, product explanation, or securing a clear next step.": "辨識顧問在需求探索、建立信任、處理異議、產品說明或確認下一步方面需要的協助。",
+  "Assign Focused Practice": "指派針對性練習",
+  "Give the right advisor the right practice instead of sending the entire team through the same generic training.": "把合適的練習交給合適的顧問，不必讓整個團隊重複同一套泛用課程。",
+  "Review the Next Outcome": "檢視後續進展",
+  "Help leaders review whether the advisor followed up, improved the conversation, and moved the client toward the next stage.": "幫助主管檢視顧問是否跟進、改善對話，以及將客戶推進至下一階段。",
+  "A practical starting point:": "一個務實的起點：",
+  "\"Start with one team, two priority conversations, and one outcome your leader wants to improve.\"": "「從一個團隊、兩項優先對話，以及一個主管希望改善的目標開始。」",
+  "Suggested pilot: 5–10 advisors · 2 priority conversations · 14 days": "建議試點：5–10 位顧問 · 2 項優先對話 · 14 天",
+  "Start individually—or validate with one team.": "從個人開始，或先以一個團隊驗證。",
+  "Individual advisors can begin immediately. Leaders can start with a focused pilot before deciding on a broader rollout.": "個人顧問可以立即開始；主管可以先進行小規模試點，再決定是否擴大使用。",
+  "Starter": "入門版",
+  "Free": "免費",
+  "Try the simulator. No credit card needed.": "體驗模擬器，無須信用卡。",
+  "5 AI practice sessions": "5 次 AI 練習",
+  "All industry scenarios": "涵蓋各產業情境",
+  "Basic feedback scorecard": "基本回饋與評分",
+  "English + Traditional Chinese": "英文與繁體中文",
+  "Start Free": "免費開始",
+  "Professional": "專業版",
+  "/month": "／月",
+  "For individual advisors who want structured, repeatable practice.": "適合希望進行結構化、可反覆練習的個人顧問。",
+  "80 sessions/month": "每月 80 次練習",
+  "All 41 scenarios": "全部 41 個情境",
+  "Detailed scorecard + replay": "詳細評分與回放",
+  "Subscribe Now — $39/mo": "立即訂閱——每月 $39",
+  "Recommended for Leaders": "推薦主管使用",
+  "Team Pilot": "團隊試點",
+  "Let's Talk": "洽談",
+  "For a leader who wants to test one priority capability gap with a focused group.": "適合希望以小組驗證一項優先能力缺口的主管。",
+  "Suggested group of 5–10 advisors": "建議 5–10 位顧問",
+  "2 priority conversations": "2 項優先對話",
+  "Agreed pilot success measures": "共同確認試點成效指標",
+  "Leadership review at the end": "試點結束後由主管檢視",
+  "Plan My Pilot": "規劃我的試點",
+  "Custom": "客製報價",
+  "For organizations ready to plan a broader rollout after validating the use case.": "適合已驗證應用方向、準備規劃更廣泛導入的企業。",
+  "Scope based on team size and goals": "依團隊規模與目標規劃範圍",
+  "Company knowledge alignment plan": "企業知識整合方案",
+  "Manager workflow and rollout plan": "主管工作流程與導入計畫",
+  "Pricing based on validated requirements": "依確認的需求報價",
+  "Discuss Enterprise Scope": "洽談企業方案",
+  "No large rollout required to begin. A small, measurable pilot is the recommended first step.": "無須一開始就大規模導入；建議先做小規模、可衡量的試點。",
+  "Start with one team, one capability gap, and one measurable outcome.": "從一個團隊、一項能力缺口、一個可衡量的目標開始。",
+  "Choose two priority conversations and test a focused 14-day pilot with 5–10 advisors.": "選擇兩項優先對話，以 5–10 位顧問進行 14 天聚焦試點。",
+  "Individual advisor?": "個人顧問？",
+  "Try the simulator free.": "免費體驗模擬器。",
+  "Home": "首頁",
+  "AI Simulator": "AI 模擬器",
+  "Terms of Service": "服務條款",
+  "Privacy Policy": "隱私政策",
+  "Contact": "聯絡我們"
+};
+const indexOriginalTitle = document.title;
+const indexOriginalNodes = [];
+(function collectHomepageCopy() {
+  const decoder = document.createElement('textarea');
+  const dictionary = new Map(Object.entries(indexZhRaw).map(([raw, zh]) => {
+    decoder.innerHTML = raw;
+    return [decoder.value.trim(), zh];
+  }));
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    if (!node.parentElement || node.parentElement.closest('script,style,svg,noscript,template')) continue;
+    const raw = node.nodeValue;
+    const zh = dictionary.get(raw.trim());
+    if (zh !== undefined) indexOriginalNodes.push({node,raw,zh:raw.replace(raw.trim(),zh)});
+  }
+})();
 function switchIndexLang(lang) {
+  lang = lang === 'zh' ? 'zh' : 'en';
   document.getElementById('nav-en').classList.toggle('active', lang === 'en');
   document.getElementById('nav-zh').classList.toggle('active', lang === 'zh');
-  // Store preference for simulator
-  sessionStorage.setItem('agentraining_lang', lang);
-  // Update hero text
-  const h1 = document.querySelector('.hero h1');
-  const heroP = document.querySelector('.hero p');
-  const audienceP = document.querySelector('.hero-audience');
-  const badge = document.querySelector('.hero-badge');
-  if (lang === 'zh') {
-    h1.innerHTML = '訓練每一位顧問。<br/><span>輔導每一位主管。<br/>推進每一位客戶。</span>';
-    heroP.textContent = 'AgentTraining.ai 把真實客戶案例、企業知識、個性化練習與主管輔導連接起來，形成一套持續運轉的銷售能力系統。';
-    audienceP.textContent = '無論您是個人顧問、銷售團隊還是企業主管，都可以從這裡開始。';
-    badge.textContent = '🏆 企業銷售能力平台';
-  } else {
-    h1.innerHTML = 'Train Every Advisor.<br/><span>Coach Every Manager.<br/>Advance Every Client.</span>';
-    heroP.textContent = 'AgentTraining.ai connects real client cases, company knowledge, personalized practice, and manager coaching into one continuous sales capability system.';
-    audienceP.textContent = 'Built for individual advisors, sales teams, and enterprise leaders.';
-    badge.textContent = '🏆 Enterprise Sales Capability Platform';
-  }
+  document.getElementById('nav-en').setAttribute('aria-pressed', String(lang === 'en'));
+  document.getElementById('nav-zh').setAttribute('aria-pressed', String(lang === 'zh'));
+  document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en';
+  document.title = lang === 'zh' ? 'AgentTraining.ai｜企業銷售能力平台' : indexOriginalTitle;
+  try { sessionStorage.setItem('agentraining_lang', lang); } catch (_) {}
+  for (const item of indexOriginalNodes) item.node.nodeValue = lang === 'zh' ? item.zh : item.raw;
 }
+(function restoreHomepageLanguage() {
+  let lang = 'en';
+  try { if (sessionStorage.getItem('agentraining_lang') === 'zh') lang = 'zh'; } catch (_) {}
+  switchIndexLang(lang);
+})();
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
 
