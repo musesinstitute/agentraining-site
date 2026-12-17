@@ -1,4 +1,5 @@
 [build]
+  command = "node scripts/assemble-pr80-review-video.mjs"
   functions = "netlify/functions"
 
 [[edge_functions]]
