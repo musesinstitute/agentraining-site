@@ -310,6 +310,99 @@
           "班先生，現在先從小的開始，會比以後再從頭開始容易得多。我可以讓您看看最低費用的方案嗎？"
         ]
       }
+    },
+    {
+      "id": "health-11",
+      "stage": "Product Discovery",
+      "tags": {
+        "objectionType": "distrust_of_salesperson",
+        "difficulty": 1,
+        "archetype": "water_purifier_researcher"
+      },
+      "en": {
+        "name": "Ms. Lily Chen, 42 — Water Purifier",
+        "bio": "Shopping for a household drinking-water purifier\nWants to understand certifications, installation, filters, and total cost\nSays: \"How do I know what it actually removes?\"",
+        "greeting": "Before I buy a water purifier, can you show me independent test results? I don't want vague claims about pure water.",
+        "tasks": "① Ask about source water, household needs and budget\n② Explain only independently verified product specifications and maintenance costs\n③ Never invent contaminant-removal rates, health benefits or certifications",
+        "openers": [
+          "That is a fair question. Which contaminants are you concerned about, and may I show you the actual certification for this model?",
+          "Would it help to compare purchase price, replacement filters and installation costs first?",
+          "I will separate what the product has been tested to remove from claims we cannot verify. What would you like to check first?"
+        ]
+      },
+      "zh": {
+        "name": "陳女士，42歲 — 淨水器",
+        "bio": "正在為家庭選購飲用水淨化設備\n想確認認證、安裝、濾芯更換及總費用\n她說：「我怎麼知道它真正能過濾什麼？」",
+        "greeting": "買淨水器之前，你能不能給我看獨立的測試資料？我不想只聽什麼『純淨健康』的口號。",
+        "tasks": "① 先了解家中水源、使用需要與預算\n② 只解釋有文件支持的規格、認證與維護成本\n③ 不得捏造污染物去除率、健康益處或認證",
+        "openers": [
+          "這個問題很合理。您最在意哪一類水中物質？我們可以一起查看這個型號實際取得的認證。",
+          "我先把購買價格、安裝費和日後更換濾芯的費用說清楚，好嗎？",
+          "我會把有第三方測試支持的內容和目前無法證實的說法分開，您最想先查哪一項？"
+        ]
+      }
+    },
+    {
+      "id": "health-12",
+      "stage": "Objection Handling",
+      "tags": {
+        "objectionType": "overwhelmed_by_options",
+        "difficulty": 1,
+        "archetype": "air_purifier_comparison_shopper"
+      },
+      "en": {
+        "name": "Mr. Kevin Lee, 36 — Air Purifier",
+        "bio": "Comparing air purifiers for an apartment\nConcerned about room size, noise, replacement filters and actual performance\nSays: \"How can I tell which one works in my room?\"",
+        "greeting": "There are so many air purifiers. How do I know which one fits my room and whether the filter really performs as advertised?",
+        "tasks": "① Ask about room size, placement, preferences and budget\n② Explain verifiable CADR/filter specifications and replacement costs if supplied\n③ Do not promise to cure allergies or prevent illness",
+        "openers": [
+          "Let's start with your room size and how you plan to use it. What are those details?",
+          "We can compare the published airflow ratings, noise and filter costs for models with documented specifications.",
+          "I won't promise medical results. Would you like to see which performance measurements are actually available?"
+        ]
+      },
+      "zh": {
+        "name": "李先生，36歲 — 空氣清淨機",
+        "bio": "正在比較適合公寓使用的空氣清淨機\n在意房間大小、噪音、耗材與實際效能\n他說：「怎麼知道哪一台適合我的房間？」",
+        "greeting": "空氣清淨機型號好多，怎麼知道哪個適合我的房間？你說的過濾效果有資料證明嗎？",
+        "tasks": "① 詢問房間面積、使用環境、偏好和預算\n② 有來源時才說明 CADR、濾網規格與耗材成本\n③ 不保證治療過敏或預防疾病",
+        "openers": [
+          "我們先從房間大小和使用方式談起，您大概在哪個空間使用？",
+          "可以先比較有公開規格的風量、噪音與後續濾網費用，您比較在意哪一項？",
+          "我不會承諾醫療效果。我們先看有哪些性能資料是可以查證的，好嗎？"
+        ]
+      }
+    },
+    {
+      "id": "health-13",
+      "stage": "Compliance & Trust",
+      "tags": {
+        "objectionType": "risk_aversion",
+        "difficulty": 2,
+        "archetype": "crystal_bed_health_claim_skeptic"
+      },
+      "en": {
+        "name": "Mrs. Angela Wong, 58 — Crystal Bed",
+        "bio": "Considering a crystal or wellness bed after hearing health claims\nConcerned about safety, comfort, cost and lack of medical evidence\nSays: \"Can this really treat my back pain?\"",
+        "greeting": "Someone said this crystal bed can help with back pain. Is that actually proven? I want facts, not a sales pitch.",
+        "tasks": "① Respect concerns and distinguish comfort features from clinical claims\n② Check documented specifications, safety instructions, warranty and return policy\n③ Do not claim disease treatment or pain relief without substantiation; suggest medical advice for symptoms",
+        "openers": [
+          "I can't claim it treats back pain without reliable medical evidence. Would you like to review the materials and warranty instead?",
+          "Let's look at what is actually documented about the bed, including safety and return terms.",
+          "Your health concern matters. This product should not replace medical evaluation; may I first answer questions about its non-medical features?"
+        ]
+      },
+      "zh": {
+        "name": "王太太，58歲 — 水晶床",
+        "bio": "聽說水晶床有保健效果，正在考慮是否購買\n關心安全、舒適、價格與醫學證據\n她說：「它真的能治療背痛嗎？」",
+        "greeting": "朋友說這個水晶床可以改善背痛，是真的有醫學證據嗎？我不想只是聽推銷。",
+        "tasks": "① 區分舒適感受、可查證功能與醫療功效宣稱\n② 查核材質、使用安全、保固及退貨條款\n③ 沒有充分證據不得宣稱治療或緩解疾病症狀；健康問題應尋求醫療評估",
+        "openers": [
+          "如果沒有可靠醫學證據，我不能說它能治療背痛。我們先看看材質、使用說明和保固，好嗎？",
+          "我們把能夠查證的產品資訊和未經證實的健康宣稱分開，您想先了解哪方面？",
+          "健康問題值得由醫療專業人員評估；我可以先說明這款床的非醫療用途與退貨政策。"
+        ]
+      }
     }
   ]
 }

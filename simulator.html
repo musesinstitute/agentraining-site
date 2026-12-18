@@ -1011,8 +1011,19 @@
 
       <label class="cs-field-label" id="cs-lbl-industry">Industry</label>
       <div class="cs-radio-row" id="cs-industry-options">
-        <label class="cs-radio-opt"><input type="radio" name="cs-industry" value="Insurance" checked /> <span id="cs-opt-insurance">Insurance</span></label>
-        <label class="cs-radio-opt"><input type="radio" name="cs-industry" value="Health" /> <span id="cs-opt-health">Health</span></label>
+        <label class="cs-radio-opt"><input type="radio" name="cs-industry" value="Insurance" checked onchange="refreshCaseFormForType()" /> <span id="cs-opt-insurance">Insurance</span></label>
+        <label class="cs-radio-opt"><input type="radio" name="cs-industry" value="Health" onchange="refreshCaseFormForType()" /> <span id="cs-opt-health">Health</span></label>
+      </div>
+
+      <div id="cs-health-product-row" style="display:none;">
+        <label class="cs-field-label" id="cs-lbl-health-product" for="cs-f-health-product">Health Product Category</label>
+        <select id="cs-f-health-product" class="cs-input">
+          <option value="" id="cs-product-empty">Select a category (optional)</option>
+          <option value="Water Purifier" id="cs-product-water">Water Purifier</option>
+          <option value="Air Purifier" id="cs-product-air">Air Purifier</option>
+          <option value="Crystal Bed / Sleep" id="cs-product-sleep">Crystal Bed / Sleep</option>
+          <option value="Other" id="cs-product-other">Other Wellness Product</option>
+        </select>
       </div>
 
       <label class="cs-field-label" id="cs-lbl-need">Need / Situation</label>
@@ -1804,6 +1815,11 @@ function savePracticeAssignments(rows) {
 }
 
 function practiceModeLabel() {
+  if (currentLang === 'zh') {
+    return currentPracticeMode === 'quick' ? '快速練習 · 3 回合 · 約 3–5 分鐘'
+      : currentPracticeMode === 'standard' ? '標準練習 · 6 回合 · 約 8–10 分鐘'
+      : '完整練習 · 10 回合 · 約 15–20 分鐘';
+  }
   return currentPracticeMode === 'quick' ? 'Quick Practice · 3 turns · about 3–5 minutes'
     : currentPracticeMode === 'standard' ? 'Standard Practice · 6 turns · about 8–10 minutes'
     : 'Full Practice · 10 turns · about 15–20 minutes';
@@ -2017,6 +2033,10 @@ const strings = {
     csNewRecruit: 'New Recruiting Candidate', csEmptyRecruiting: 'No recruiting candidates yet. Add the first person you want to follow up with.',
     csLblName: 'Client Name', csLblIndustry: 'Industry',
     csOptInsurance: 'Insurance', csOptHealth: 'Health',
+    csHealthProductLabel: 'Health Product Category', csProductEmpty: 'Select a category (optional)',
+    csProductWater: 'Water Purifier', csProductAir: 'Air Purifier',
+    csProductSleep: 'Crystal Bed / Sleep', csProductOther: 'Other Wellness Product',
+    csHealthPractice: 'Health product practice will use this client context, not an insurance scenario.',
     csLblNeed: 'Need / Situation', csLblObjection: 'Current Objection',
     csLblStatus: 'Status', csLblFollowup: 'Next Follow-up (date or note)',
     csSave: 'Save Case', csCancel: 'Cancel', csDelete: 'Delete Case',
@@ -2098,6 +2118,10 @@ const strings = {
     csNewRecruit: '新增招募候選人', csEmptyRecruiting: '尚無招募候選人。新增第一位需要跟進的人。',
     csLblName: '客戶姓名', csLblIndustry: '行業',
     csOptInsurance: '保險', csOptHealth: '健康',
+    csHealthProductLabel: '健康產品類別', csProductEmpty: '選擇類別（選填）',
+    csProductWater: '淨水器', csProductAir: '空氣清淨機',
+    csProductSleep: '水晶床／睡眠產品', csProductOther: '其他健康產品',
+    csHealthPractice: '健康產品練習會採用此客戶背景，不會套用保險課程情境。',
     csLblNeed: '需求 / 情況', csLblObjection: '目前的異議',
     csLblStatus: '狀態', csLblFollowup: '下次跟進（日期或備註）',
     csSave: '儲存案例', csCancel: '取消', csDelete: '刪除案例',
@@ -2966,9 +2990,21 @@ const obContent = {
 
 function showLangPicker() {
   const saved = sessionStorage.getItem('agentraining_lang');
-  if (saved) {
-    setLang(saved);
-    setTimeout(() => obSkipToApp(saved), 300);
+  const requestedLang = practiceParams.get('lang');
+  const healthCaseRequested = /^health-(11|12|13)$/.test(practiceParams.get('health_case') || '');
+  const healthClientRequested = practiceParams.get('client_industry') === 'Health';
+  // Respect explicit links. Health individual pilots default to Chinese even
+  // when a previous, unrelated insurance session was in English.
+  const preferred = ['zh','en'].includes(requestedLang) ? requestedLang
+    : (healthCaseRequested || healthClientRequested) ? 'zh' : saved;
+  if (preferred) {
+    setLang(preferred);
+    if (healthCaseRequested) {
+      document.getElementById('onboarding-overlay').style.display = 'flex';
+      obScreen2(preferred);
+      return;
+    }
+    setTimeout(() => obSkipToApp(preferred), 300);
     return;
   }
   document.getElementById('onboarding-overlay').style.display = 'flex';
@@ -2989,6 +3025,12 @@ function obScreen2(lang) {
   document.getElementById('ob-role-agent').textContent = c.roleAgent;
   document.getElementById('ob-role-manager').textContent = c.roleMgr;
   document.getElementById('ob-next-btn').textContent = c.nextBtn;
+  // From the Health Territory, preselect health and individual learner.
+  // Visitors may still choose another industry or role.
+  if (/^health-(11|12|13)$/.test(practiceParams.get('health_case') || '')) {
+    obSetIndustry('health', document.getElementById('ob-ind-3'));
+    obSetRole('agent', document.getElementById('ob-role-agent'));
+  }
 }
 
 function obSetIndustry(ind, btn) {
@@ -3021,7 +3063,18 @@ async function obScreen3() {
 
   const segmentKey = obRole === 'manager' ? 'manager' : obIndustry;
   const repertoireKey = obRole === 'manager' ? 'agentraining_last_manager' : 'agentraining_last_' + obIndustry;
-  const clientData = pickRepertoireClient(caseLibrary && caseLibrary[segmentKey], repertoireKey, obLang);
+  const candidates = (caseLibrary && caseLibrary[segmentKey]) || [];
+  const healthCaseId = practiceParams.get('health_case') || '';
+  const matchedHealthCase = obIndustry === 'health' && obRole === 'agent' &&
+    /^health-(11|12|13)$/.test(healthCaseId)
+    ? candidates.find(item => item.id === healthCaseId) : null;
+  const clientData = matchedHealthCase
+    ? Object.assign({}, matchedHealthCase[obLang] || matchedHealthCase.en, {
+        _id: matchedHealthCase.id,
+        _tags: matchedHealthCase.tags,
+        _stage: matchedHealthCase.stage
+      })
+    : pickRepertoireClient(candidates, repertoireKey, obLang);
   if (!clientData) return; // case library failed to load — fail quietly rather than break onboarding
   obPickedClient = clientData;
 
@@ -3686,7 +3739,12 @@ function filterScenarios() {
 
 // ── LANGUAGE ──
 function setLang(lang) {
+  if (lang !== 'zh' && lang !== 'en') return;
   currentLang = lang;
+  obLang = lang;
+  document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en';
+  sessionStorage.setItem('agentraining_lang', lang);
+  updatePracticeModeBanner();
   document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
   document.querySelectorAll('.lang-btn').forEach(b => {
     if ((lang==='en'&&b.textContent==='EN')||(lang==='zh'&&b.textContent==='中文')) b.classList.add('active');
@@ -3987,6 +4045,12 @@ const CASE_STATUS_OPTIONS = {
   client: ['New', 'Follow-up', 'Proposal', 'Won', 'Lost'],
   recruiting: ['New', 'Invited', 'Attended', 'Follow-up', 'Interested', 'Applied', 'Licensing', 'Joined', 'Activated', 'Lost']
 };
+const HEALTH_PRODUCT_LABELS = {
+  'Water Purifier': 'csProductWater',
+  'Air Purifier': 'csProductAir',
+  'Crystal Bed / Sleep': 'csProductSleep',
+  Other: 'csProductOther'
+};
 
 function getClientCases() {
   try { return JSON.parse(localStorage.getItem(CLIENT_CASES_KEY)) || []; } catch (e) { return []; }
@@ -4058,6 +4122,8 @@ function refreshCaseFormForType(selectedStatus) {
   document.getElementById('cs-lbl-objection').textContent = type === 'recruiting' ? s.csCandidateObjection : s.csLblObjection;
   document.getElementById('cs-lbl-industry').style.display = type === 'recruiting' ? 'none' : '';
   document.getElementById('cs-industry-options').style.display = type === 'recruiting' ? 'none' : '';
+  const industry = document.querySelector('input[name="cs-industry"]:checked')?.value;
+  document.getElementById('cs-health-product-row').style.display = type === 'client' && industry === 'Health' ? '' : 'none';
   updateStatusOptions(type, selectedStatus || document.getElementById('cs-f-status').value);
   previewCaseMatch();
 }
@@ -4090,7 +4156,7 @@ function renderCaseList() {
         <span class="cs-case-name">${escapeHtml(c.clientName)}</span>
         <span class="cs-status-badge cs-status-${c.status}">${statusLabel}</span>
       </div>
-      <div class="cs-case-industry">${industryLabel}</div>
+      <div class="cs-case-industry">${industryLabel}${c.industry === 'Health' && c.productCategory ? ' · ' + escapeHtml(s[HEALTH_PRODUCT_LABELS[c.productCategory]] || c.productCategory) : ''}</div>
       ${c.objection ? `<div class="cs-case-objection">"${escapeHtml(c.objection)}"</div>` : ''}
       <div class="cs-case-meta-row">
         <span class="cs-case-followup">${c.nextFollowUp ? '📅 ' + escapeHtml(c.nextFollowUp) : ''}</span>
@@ -4111,7 +4177,9 @@ function openCaseForm(prefill) {
   document.getElementById('cs-f-name').value = '';
   const typeRadio = document.querySelector(`input[name="cs-type"][value="${csActivePipeline}"]`);
   if (typeRadio) typeRadio.checked = true;
-  document.querySelector('input[name="cs-industry"][value="Insurance"]').checked = true;
+  const healthEntry = new URLSearchParams(window.location.search).get('client_industry') === 'Health';
+  document.querySelector('input[name="cs-industry"][value="' + (healthEntry ? 'Health' : 'Insurance') + '"]').checked = true;
+  document.getElementById('cs-f-health-product').value = '';
   document.getElementById('cs-f-need').value = '';
   document.getElementById('cs-f-objection').value = '';
   refreshCaseFormForType('New');
@@ -4124,8 +4192,10 @@ function openCaseForm(prefill) {
       const radio = document.querySelector(`input[name="cs-industry"][value="${prefill.industry}"]`);
       if (radio) radio.checked = true;
     }
+    if (prefill.productCategory) document.getElementById('cs-f-health-product').value = prefill.productCategory;
     if (prefill.objection) document.getElementById('cs-f-objection').value = prefill.objection;
     if (prefill.need) document.getElementById('cs-f-need').value = prefill.need;
+    refreshCaseFormForType();
     previewCaseMatch();
   }
   const nameInput = document.getElementById('cs-f-name');
@@ -4146,6 +4216,7 @@ function openCaseFormForEdit(caseId) {
   if (typeRadio) typeRadio.checked = true;
   const radio = document.querySelector(`input[name="cs-industry"][value="${c.industry}"]`);
   if (radio) radio.checked = true;
+  document.getElementById('cs-f-health-product').value = c.productCategory || '';
   document.getElementById('cs-f-need').value = c.need || '';
   document.getElementById('cs-f-objection').value = c.objection || '';
   refreshCaseFormForType(c.status || 'New');
@@ -4177,6 +4248,11 @@ function previewCaseMatch() {
     return;
   }
   if (!objection.trim()) { el.textContent = ''; el.className = 'cs-match-preview'; return; }
+  if (industry === 'Health') {
+    el.textContent = s.csHealthPractice;
+    el.className = 'cs-match-preview';
+    return;
+  }
   const match = matchScenarioForObjection(objection, industry);
   if (match) {
     el.textContent = '✓ ' + s.csMatchFound.replace('{scenario}', match.title[currentLang] || match.title.en);
@@ -4197,6 +4273,7 @@ function saveCaseForm() {
   }
   const industryEl = document.querySelector('input[name="cs-industry"]:checked');
   const industry = industryEl ? industryEl.value : 'Insurance';
+  const productCategory = caseType === 'client' && industry === 'Health' ? document.getElementById('cs-f-health-product').value : '';
   const need = document.getElementById('cs-f-need').value.trim();
   const objection = document.getElementById('cs-f-objection').value.trim();
   const status = document.getElementById('cs-f-status').value;
@@ -4207,13 +4284,13 @@ function saveCaseForm() {
   if (csEditingCaseId) {
     const idx = cases.findIndex(c => c.id === csEditingCaseId);
     if (idx !== -1) {
-      cases[idx] = Object.assign({}, cases[idx], { clientName: name, caseType, industry, need, objection, status, nextFollowUp, updatedAt: now });
+      cases[idx] = Object.assign({}, cases[idx], { clientName: name, caseType, industry, productCategory, need, objection, status, nextFollowUp, updatedAt: now });
     }
     saveClientCasesList(cases);
     openCaseDetail(csEditingCaseId);
   } else {
     const newCase = {
-      id: genCaseId(), clientName: name, caseType, industry, need, objection, status, nextFollowUp,
+      id: genCaseId(), clientName: name, caseType, industry, productCategory, need, objection, status, nextFollowUp,
       createdAt: now, updatedAt: now, practiceHistory: [], lastPractice: null
     };
     cases.push(newCase);
@@ -4277,6 +4354,7 @@ function renderCaseDetail(c) {
     <div class="cs-detail-card">
       <div class="cs-detail-row"><span class="cs-detail-row-label">${s.csLblType}</span><span class="cs-detail-row-value">${typeLabel}</span></div>
       ${caseType === 'client' ? `<div class="cs-detail-row"><span class="cs-detail-row-label">${s.csLblIndustry}</span><span class="cs-detail-row-value">${industryLabel}</span></div>` : ''}
+      ${caseType === 'client' && c.industry === 'Health' && c.productCategory ? `<div class="cs-detail-row"><span class="cs-detail-row-label">${s.csHealthProductLabel}</span><span class="cs-detail-row-value">${escapeHtml(s[HEALTH_PRODUCT_LABELS[c.productCategory]] || c.productCategory)}</span></div>` : ''}
       <div class="cs-detail-row"><span class="cs-detail-row-label">${s.csLblStatus}</span><span class="cs-detail-row-value"><span class="cs-status-badge cs-status-${c.status}">${statusLabel}</span></span></div>
       <div class="cs-detail-row"><span class="cs-detail-row-label">${caseType === 'recruiting' ? s.csCandidateSituation : s.csLblNeed}</span><span class="cs-detail-row-value">${escapeHtml(c.need) || '—'}</span></div>
       <div class="cs-detail-row"><span class="cs-detail-row-label">${caseType === 'recruiting' ? s.csCandidateObjection : s.csLblObjection}</span><span class="cs-detail-row-value">${escapeHtml(c.objection) || '—'}</span></div>
@@ -4325,8 +4403,11 @@ function buildCaseFreePracticePrompt(c) {
     const zhRecruit = `你扮演${c.clientName}，一位保險團隊成員正在跟進的真實招募候選人。背景：${c.need || '未特別說明。'}目前顧慮：${c.objection || '有興趣，但尚未準備作出承諾。'}請保持角色，每次自然回覆2至3句。要求對方先建立信任、了解你是否適合、誠實介紹機會、避免施壓與未經證實的收入承諾，只有在合理時才同意明確的下一步。不要表明自己是AI。`;
     return { en: enRecruit, zh: zhRecruit };
   }
-  const en = `You play ${c.clientName}, a real prospect the sales agent is following up with. Situation: ${c.need || 'Not specified.'} Current objection or hesitation: ${c.objection || 'Generally interested but has not committed yet.'} Stay fully in character as this client — respond naturally in 2-3 sentences per turn, and raise the objection naturally if the agent moves toward asking for a commitment. Do not identify yourself as an AI.`;
-  const zh = `你扮演${c.clientName}，這位業務員正在跟進的真實潛在客戶。情況：${c.need || '未特別說明。'}目前的異議或猶豫：${c.objection || '大致上有興趣，但尚未做出承諾。'}請完全保持這個客戶的角色——每次回覆2至3句，自然真實，如果業務員逐漸談到要你承諾，就自然地提出這個異議。不要表明自己是AI。`;
+  const isHealth = c.industry === 'Health';
+  const healthEn = isHealth ? ` Product category: ${c.productCategory || 'Health & Wellness'}. Ask for verifiable specifications and independent evidence. Never invent product certifications, medical effectiveness, contaminant-removal percentages or clinical outcomes. Do not pressure the customer or request sensitive medical details.` : '';
+  const healthZh = isHealth ? ` 產品類別：${c.productCategory || '健康產品'}。要求可核對的產品規格及獨立證據。不得編造產品認證、醫療功效、污染物去除率或臨床效果。不要施壓或索取敏感醫療資料。` : '';
+  const en = `You play ${c.clientName}, a real prospect the sales agent is following up with. Situation: ${c.need || 'Not specified.'} Current objection or hesitation: ${c.objection || 'Generally interested but has not committed yet.'} Stay fully in character as this client — respond naturally in 2-3 sentences per turn, and raise the objection naturally if the agent moves toward asking for a commitment. Do not identify yourself as an AI.${healthEn}`;
+  const zh = `你扮演${c.clientName}，這位業務員正在跟進的真實潛在客戶。情況：${c.need || '未特別說明。'}目前的異議或猶豫：${c.objection || '大致上有興趣，但尚未做出承諾。'}請完全保持這個客戶的角色——每次回覆2至3句，自然真實，如果業務員逐漸談到要你承諾，就自然地提出這個異議。不要表明自己是AI。${healthZh}`;
   return { en, zh };
 }
 
@@ -4337,7 +4418,9 @@ function startPracticeFromCase(caseId) {
   closeClientStudio();
   setPanelMode('curriculum');
 
-  const matched = getCaseType(c) === 'client' ? matchScenarioForObjection(c.objection, c.industry) : null;
+  // Product-sale records use contextual Free Practice, not insurance curriculum matching.
+  const matched = getCaseType(c) === 'client' && c.industry !== 'Health'
+    ? matchScenarioForObjection(c.objection, c.industry) : null;
   let mapped;
   if (matched) {
     mapped = {
@@ -4424,6 +4507,12 @@ function refreshClientStudioStrings() {
   set('cs-lbl-industry', s.csLblIndustry);
   set('cs-opt-insurance', s.csOptInsurance);
   set('cs-opt-health', s.csOptHealth);
+  set('cs-lbl-health-product', s.csHealthProductLabel);
+  set('cs-product-empty', s.csProductEmpty);
+  set('cs-product-water', s.csProductWater);
+  set('cs-product-air', s.csProductAir);
+  set('cs-product-sleep', s.csProductSleep);
+  set('cs-product-other', s.csProductOther);
   set('cs-lbl-need', s.csLblNeed);
   set('cs-lbl-objection', s.csLblObjection);
   set('cs-lbl-status', s.csLblStatus);
