@@ -465,6 +465,12 @@ window.addEventListener('DOMContentLoaded', function () {
     <a class="btn-nav" href="pilot-start.html">Book Team Demo</a>
   </div>
 </nav>
+<!-- Chinese-first entry for the initial individual Health & Wellness pilot. -->
+<div style="padding:12px 22px;text-align:center;background:#ecfdf5;border-bottom:1px solid #a7f3d0;color:#155e45;font-size:14px;line-height:1.6;">
+  <strong>🌿 大健康中文試用入口</strong>
+  <span style="margin:0 8px;">淨水器、空氣清淨機、水晶床 · 練習與客戶檔案</span>
+  <a href="health-wellness.html?lang=zh" style="font-weight:800;color:#155e45;white-space:nowrap;">進入健康專區 →</a>
+</div>
 
 <!-- HERO -->
 <div class="hero">
@@ -753,9 +759,9 @@ window.addEventListener('DOMContentLoaded', function () {
       </div>
 
       <div class="industry-card">
-        <h3>🌿 Health &amp; Wellness</h3>
-        <p>Build trust in a skeptical market. Practice handling effectiveness doubts, price resistance, and competing claims — without making promises you can't keep.</p>
-        <a href="health-wellness.html" class="btn-secondary" style="display:inline-block;font-size:13px;padding:11px 16px;margin:4px 0 18px;">Explore Health &amp; Wellness Territory →</a>
+        <h3>🌿 Health &amp; Wellness / 大健康</h3>
+        <p>中文個人試用：淨水器、空氣清淨機與水晶床。利用 Practice Studio 練習客戶對話，並在 Client Studio 建立模擬客戶檔案。<span style="display:block;margin-top:8px;">Practice product conversations and manage sample customer records. English is also available.</span></p>
+        <a href="health-wellness.html?lang=zh" class="btn-secondary" style="display:inline-block;font-size:13px;padding:11px 16px;margin:4px 0 18px;">進入健康專區（中文） / Health &amp; Wellness →</a>
         <div style="margin-top:16px;display:flex;flex-direction:column;gap:8px;">
           <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:#374151;">
             <span style="background:#dbeafe;color:#1a56db;padding:2px 10px;border-radius:99px;font-weight:600;font-size:11px;white-space:nowrap;">LIVE</span> Trust &amp; Effectiveness Objections
@@ -1001,6 +1007,12 @@ function switchIndexLang(lang) {
     badge.textContent = '🏆 Enterprise Sales Capability Platform';
   }
 }
+// Apply an explicit Chinese entry link or a language already selected this tab.
+(function() {
+  const requested = new URLSearchParams(window.location.search).get('lang');
+  const selected = requested === 'zh' || requested === 'en' ? requested : sessionStorage.getItem('agentraining_lang');
+  if (selected === 'zh') switchIndexLang('zh');
+})();
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
 
