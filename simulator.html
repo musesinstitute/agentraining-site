@@ -2966,6 +2966,13 @@ const obContent = {
 
 function showLangPicker() {
   const saved = sessionStorage.getItem('agentraining_lang');
+  const healthCaseRequested = /^health-(11|12|13)$/.test(practiceParams.get('health_case') || '');
+  // A product-specific link must open its mission even on a returning device.
+  if (saved && healthCaseRequested) {
+    document.getElementById('onboarding-overlay').style.display = 'flex';
+    obScreen2(saved);
+    return;
+  }
   if (saved) {
     setLang(saved);
     setTimeout(() => obSkipToApp(saved), 300);
@@ -2989,6 +2996,12 @@ function obScreen2(lang) {
   document.getElementById('ob-role-agent').textContent = c.roleAgent;
   document.getElementById('ob-role-manager').textContent = c.roleMgr;
   document.getElementById('ob-next-btn').textContent = c.nextBtn;
+  // From the Health Territory, preselect health and individual learner.
+  // Visitors may still choose another industry or role.
+  if (/^health-(11|12|13)$/.test(practiceParams.get('health_case') || '')) {
+    obSetIndustry('health', document.getElementById('ob-ind-3'));
+    obSetRole('agent', document.getElementById('ob-role-agent'));
+  }
 }
 
 function obSetIndustry(ind, btn) {
@@ -3021,7 +3034,18 @@ async function obScreen3() {
 
   const segmentKey = obRole === 'manager' ? 'manager' : obIndustry;
   const repertoireKey = obRole === 'manager' ? 'agentraining_last_manager' : 'agentraining_last_' + obIndustry;
-  const clientData = pickRepertoireClient(caseLibrary && caseLibrary[segmentKey], repertoireKey, obLang);
+  const candidates = (caseLibrary && caseLibrary[segmentKey]) || [];
+  const healthCaseId = practiceParams.get('health_case') || '';
+  const matchedHealthCase = obIndustry === 'health' && obRole === 'agent' &&
+    /^health-(11|12|13)$/.test(healthCaseId)
+    ? candidates.find(item => item.id === healthCaseId) : null;
+  const clientData = matchedHealthCase
+    ? Object.assign({}, matchedHealthCase[obLang] || matchedHealthCase.en, {
+        _id: matchedHealthCase.id,
+        _tags: matchedHealthCase.tags,
+        _stage: matchedHealthCase.stage
+      })
+    : pickRepertoireClient(candidates, repertoireKey, obLang);
   if (!clientData) return; // case library failed to load — fail quietly rather than break onboarding
   obPickedClient = clientData;
 
