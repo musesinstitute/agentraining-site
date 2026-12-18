@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Health &amp; Wellness sales practice for water purifiers, air purifiers and crystal wellness beds.">
-  <title>Health &amp; Wellness Territory — AgentTraining.ai</title>
+  <title>大健康專區 · Health &amp; Wellness — AgentTraining.ai</title>
   <style>
     :root{--navy:#142542;--blue:#235acb;--ink:#1c2a37;--muted:#586779;--border:#dce4ed;--surface:#f7fafb;--green:#206b5b}
     *{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Noto Sans TC",sans-serif;background:#fff}
@@ -33,7 +33,7 @@
   </div>
 </header>
 <div class="hero"><div class="wrap">
-  <div class="eyebrow">Health &amp; Wellness Territory · Pilot</div>
+  <div class="eyebrow" data-zh="大健康專區 · 個人試用" data-en="Health &amp; Wellness Territory · Individual Pilot">大健康專區 · 個人試用</div>
   <h1 data-zh="健康產品銷售訓練，從真實客戶問題開始。" data-en="Practice real conversations in health &amp; wellness sales.">健康產品銷售訓練，從真實客戶問題開始。</h1>
   <p data-zh="AgentTraining.ai 的大健康試驗入口。為淨水器、空氣清淨機和水晶床產品提供基礎客戶情境練習；與既有 Practice Studio 共用 AI 對話和回饋機制。" data-en="An early Health &amp; Wellness pathway for water purifiers, air purifiers, and crystal wellness beds, using the existing Practice Studio for AI conversations and feedback.">AgentTraining.ai 的大健康試驗入口。為淨水器、空氣清淨機和水晶床產品提供基礎客戶情境練習；與既有 Practice Studio 共用 AI 對話和回饋機制。</p>
   <a class="primary" href="#products" data-zh="選擇練習產品" data-en="Choose a product to practice">選擇練習產品</a>
@@ -68,15 +68,28 @@
     <div class="note"><strong data-zh="目前版本：" data-en="Current scope:">目前版本：</strong> <span data-zh="提供三個產品類別的通用 AI 練習情境；尚未導入朋友的品牌手冊、實際產品證據、專屬登入或個別免費帳戶。開始練習會使用既有的 Demo 存取流程。這個入口不提供醫療建議，不得把未經證實的健康功效寫成銷售承諾。" data-en="Three generic AI practice scenarios are available. Partner product manuals, verified product evidence, dedicated sign-in, and individual complimentary accounts are not yet configured. Practice uses the existing demo access flow. Do not present unsupported health claims as facts or medical advice.">提供三個產品類別的通用 AI 練習情境；尚未導入朋友的品牌手冊、實際產品證據、專屬登入或個別免費帳戶。開始練習會使用既有的 Demo 存取流程。這個入口不提供醫療建議，不得把未經證實的健康功效寫成銷售承諾。</span></div>
   </div></section>
 </main>
-<footer>AgentTraining.ai · Health &amp; Wellness Pilot · <a href="studios.html">Four Studios</a></footer>
+<footer>AgentTraining.ai · <span data-zh="大健康個人試用" data-en="Health &amp; Wellness Individual Pilot">大健康個人試用</span> · <a href="studios.html?lang=zh" data-zh="四大工作室" data-en="Four Studios">四大工作室</a></footer>
 <script>
 (function(){
-  var current='zh',button=document.getElementById('switch-lang');
-  button.addEventListener('click',function(){
-    current=current==='zh'?'en':'zh';document.documentElement.lang=current==='zh'?'zh-Hant':'en';
+  // The first personal health pilot is Chinese-first. English stays optional.
+  var explicitLang=new URLSearchParams(window.location.search).get('lang');
+  var current=explicitLang==='en'?'en':'zh';
+  var button=document.getElementById('switch-lang');
+  function renderLanguage(){
+    document.documentElement.lang=current==='zh'?'zh-Hant':'en';
     document.querySelectorAll('[data-zh][data-en]').forEach(function(el){el.textContent=el.getAttribute('data-'+current);});
     button.textContent=current==='zh'?'English':'中文';
-  });
+    button.setAttribute('aria-label',current==='zh'?'Switch to English':'切換為中文');
+    try{sessionStorage.setItem('agentraining_lang',current);}catch(e){}
+    // Carry the chosen language into both Practice and Client Studio links.
+    document.querySelectorAll('a[href*="simulator.html"]').forEach(function(link){
+      var target=new URL(link.getAttribute('href'),window.location.href);
+      target.searchParams.set('lang',current);
+      link.setAttribute('href',target.pathname+target.search+target.hash);
+    });
+  }
+  button.addEventListener('click',function(){current=current==='zh'?'en':'zh';renderLanguage();});
+  renderLanguage();
 })();
 </script>
 </body>
