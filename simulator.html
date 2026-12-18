@@ -1815,6 +1815,11 @@ function savePracticeAssignments(rows) {
 }
 
 function practiceModeLabel() {
+  if (currentLang === 'zh') {
+    return currentPracticeMode === 'quick' ? '快速練習 · 3 回合 · 約 3–5 分鐘'
+      : currentPracticeMode === 'standard' ? '標準練習 · 6 回合 · 約 8–10 分鐘'
+      : '完整練習 · 10 回合 · 約 15–20 分鐘';
+  }
   return currentPracticeMode === 'quick' ? 'Quick Practice · 3 turns · about 3–5 minutes'
     : currentPracticeMode === 'standard' ? 'Standard Practice · 6 turns · about 8–10 minutes'
     : 'Full Practice · 10 turns · about 15–20 minutes';
@@ -2985,16 +2990,21 @@ const obContent = {
 
 function showLangPicker() {
   const saved = sessionStorage.getItem('agentraining_lang');
+  const requestedLang = practiceParams.get('lang');
   const healthCaseRequested = /^health-(11|12|13)$/.test(practiceParams.get('health_case') || '');
-  // A product-specific link must open its mission even on a returning device.
-  if (saved && healthCaseRequested) {
-    document.getElementById('onboarding-overlay').style.display = 'flex';
-    obScreen2(saved);
-    return;
-  }
-  if (saved) {
-    setLang(saved);
-    setTimeout(() => obSkipToApp(saved), 300);
+  const healthClientRequested = practiceParams.get('client_industry') === 'Health';
+  // Respect explicit links. Health individual pilots default to Chinese even
+  // when a previous, unrelated insurance session was in English.
+  const preferred = ['zh','en'].includes(requestedLang) ? requestedLang
+    : (healthCaseRequested || healthClientRequested) ? 'zh' : saved;
+  if (preferred) {
+    setLang(preferred);
+    if (healthCaseRequested) {
+      document.getElementById('onboarding-overlay').style.display = 'flex';
+      obScreen2(preferred);
+      return;
+    }
+    setTimeout(() => obSkipToApp(preferred), 300);
     return;
   }
   document.getElementById('onboarding-overlay').style.display = 'flex';
@@ -3729,7 +3739,12 @@ function filterScenarios() {
 
 // ── LANGUAGE ──
 function setLang(lang) {
+  if (lang !== 'zh' && lang !== 'en') return;
   currentLang = lang;
+  obLang = lang;
+  document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en';
+  sessionStorage.setItem('agentraining_lang', lang);
+  updatePracticeModeBanner();
   document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
   document.querySelectorAll('.lang-btn').forEach(b => {
     if ((lang==='en'&&b.textContent==='EN')||(lang==='zh'&&b.textContent==='中文')) b.classList.add('active');
