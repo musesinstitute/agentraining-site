@@ -1,0 +1,11 @@
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+const dir = new URL('../assets/pr80-review-video-parts/', import.meta.url);
+const parts = Array.from({length:15}, (_,i)=>readFileSync(new URL(String(i).padStart(2,'0')+'.bin',dir)));
+const video = Buffer.concat(parts);
+const sha = createHash('sha256').update(video).digest('hex');
+if (video.length !== 11047920 || sha !== 'f162b291e7dba2af750ed2ba50c24c73353ed894367e5490e3b2bc7c3a05e23e') throw new Error('PR80 video integrity check failed');
+const output = new URL('../assets/films/',import.meta.url);
+mkdirSync(output,{recursive:true});
+writeFileSync(new URL('pr80-four-studios-2026-12-16.mp4',output),video);
+console.log('PR80 review video verified:',video.length,sha);
